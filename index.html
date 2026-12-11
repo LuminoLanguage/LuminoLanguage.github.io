@@ -1,9 +1,779 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>Lumino</title>
-  </head>
-  <body>
-    <h1>Welcome to the Lumino official site</h1>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Lumino is a modern programming language built for simplicity, flexibility and performance.">
+
+    <meta name="theme-color" content="#f6ffd8">
+
+    <title>Lumino Language | Official Website</title>
+
+    <style>
+        @font-face {
+            font-family: "Techno";
+            src: url("techno_hideo.ttf") format("truetype");
+            font-display: swap;
+        }
+
+        :root {
+            --background: #f6ffd8;
+            --surface: #edf7ce;
+            --primary: #263b22;
+            --text: #182418;
+            --secondary: #596b4c;
+            --border: #c5d6a8;
+            --accent: #a4d75b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Navigation */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(246, 255, 216, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1300px;
+            margin: auto;
+            padding: 22px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: "Techno", sans-serif;
+            font-size: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #69952f;
+        }
+
+        /* Hero */
+
+        .hero {
+            text-align: center;
+            padding: 110px 20px 60px;
+            background: radial-gradient(
+                ellipse at center,
+                #dff3af,
+                transparent 70%
+            );
+        }
+
+        .version {
+            display: inline-block;
+            border: 1px solid #94b46b;
+            border-radius: 30px;
+            padding: 8px 18px;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .title {
+            font-family: "Techno", sans-serif;
+            font-size: clamp(48px, 12vw, 150px);
+            font-weight: normal;
+            margin: 35px 0 15px;
+        }
+
+        .subtitle {
+            font-size: clamp(22px, 4vw, 38px);
+            font-weight: 600;
+        }
+
+        .description {
+            max-width: 650px;
+            margin: 24px auto;
+            color: var(--secondary);
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 35px;
+        }
+
+        .button {
+            padding: 16px 28px;
+            border: 1px solid var(--primary);
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: var(--background);
+        }
+
+        .button-secondary {
+            background: transparent;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px #263b2220;
+        }
+
+        /* Code editor */
+
+        .editor {
+            max-width: 760px;
+            margin: 0 auto 100px;
+            background: #172119;
+            color: #dceacb;
+            border: 1px solid #344633;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px #263b2220;
+        }
+
+        .editor-header {
+            background: #26332a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 20px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .red {
+            background: #ff625d;
+        }
+
+        .yellow {
+            background: #ffca52;
+        }
+
+        .green {
+            background: #62c96d;
+        }
+
+        .filename {
+            margin-left: 12px;
+            color: #b6c8b3;
+            font-size: 13px;
+        }
+
+        .copy-button {
+            margin-left: auto;
+            border: 1px solid #536a50;
+            background: transparent;
+            color: #dceacb;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        pre {
+            padding: 28px;
+            overflow-x: auto;
+            font-family: Consolas, monospace;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .keyword {
+            color: #d5b3fa;
+        }
+
+        .type {
+            color: #9bcfff;
+        }
+
+        .number {
+            color: #f0c98b;
+        }
+
+        .string {
+            color: #a9d887;
+        }
+
+        .comment {
+            color: #81947c;
+        }
+
+        .output {
+            padding: 18px 28px;
+            border-top: 1px solid #344633;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            color: #a9d887;
+        }
+
+        /* Sections */
+
+        section.content {
+            max-width: 1200px;
+            margin: auto;
+            padding: 80px 30px;
+        }
+
+        .section-title {
+            font-family: "Techno", sans-serif;
+            font-size: clamp(28px, 5vw, 46px);
+            font-weight: normal;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: var(--secondary);
+            line-height: 1.7;
+            margin-bottom: 45px;
+        }
+
+        /* Features */
+
+        .features {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .feature {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            transition: 0.25s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            border-color: #8eaf60;
+        }
+
+        .feature-number {
+            font-family: "Techno", sans-serif;
+            color: #78984d;
+            font-size: 28px;
+            margin-bottom: 22px;
+        }
+
+        .feature h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .feature p {
+            color: var(--secondary);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* Architecture */
+
+        .architecture {
+            display: grid;
+            gap: 12px;
+            max-width: 700px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .architecture-block {
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+        }
+
+        .architecture-block strong {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 18px;
+        }
+
+        .architecture-block span {
+            color: var(--secondary);
+            font-size: 14px;
+        }
+
+        .arrow {
+            color: #78984d;
+            font-size: 25px;
+        }
+
+        /* Download */
+
+        .download {
+            text-align: center;
+            background: var(--primary);
+            color: var(--background);
+            padding: 85px 20px;
+        }
+
+        .download h2 {
+            font-family: "Techno", sans-serif;
+            font-size: clamp(30px, 6vw, 60px);
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .download p {
+            color: #c7d9b8;
+            line-height: 1.7;
+        }
+
+        .download .button-primary {
+            background: var(--background);
+            color: var(--primary);
+        }
+
+        .download .button-secondary {
+            border-color: var(--background);
+            color: var(--background);
+        }
+
+        /* Footer */
+
+        footer {
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            color: var(--secondary);
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 650px) {
+            nav {
+                padding: 18px 20px;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding-top: 70px;
+            }
+
+            .editor {
+                margin: 0 15px 50px;
+            }
+
+            pre {
+                font-size: 12px;
+                padding: 18px;
+            }
+
+            section.content {
+                padding: 50px 20px;
+            }
+
+            footer {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">Lumino</a>
+
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#architecture">Engine</a>
+                <a href="https://github.com/JJCookieLabs-Group/LuminoLanguage/blob/native-2.4.51-lvm/Guide-Lumino.md">
+                    Documentation
+                </a>
+                <a href="https://jjcookielabs.github.io/index.html">
+                    Playground
+                </a>
+                <a href="https://github.com/JJCookieLabs-Group/LuminoLanguage">
+                    GitHub
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <span class="version">
+                VERSION 2.4.51
+            </span>
+
+            <h1 class="title">Lumino</h1>
+
+            <h2 class="subtitle">
+                Write simply. Think beyond.
+            </h2>
+
+            <p class="description">
+                A modern programming language built for
+                simplicity, flexibility and performance.
+                Powered by a native C++ engine and an
+                optimized virtual machine.
+            </p>
+
+            <div class="buttons">
+
+                <a class="button button-primary"
+                   href="https://jjcookielabs.github.io/index.html">
+                    Try Lumino &rarr;
+                </a>
+
+                <a class="button button-secondary"
+                   href="#download">
+                    Get started
+                </a>
+
+            </div>
+
+        </section>
+
+        <div class="editor">
+
+            <div class="editor-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+
+                <span class="filename">main.lmno</span>
+
+                <button class="copy-button"
+                        onclick="copyCode(this)">
+                    Copy
+                </button>
+            </div>
+
+            <pre><code id="lumino-code"><span class="keyword">addm</span> //lumlan//
+lumlan.init()
+
+<span class="comment">^ 100 million iterations ^</span>
+
+<span class="keyword">var</span> total:(<span class="type">int</span>)=<span class="number">0</span>
+
+<span class="keyword">for</span> (i:(<span class="type">int</span>)=<span class="number">0</span>,i&lt;<span class="number">100000000</span>,i++):{
+    total+=i
+}
+
+lumlan.cprint(total,<span class="string">"\n"</span>)</code></pre>
+
+            <div class="output">
+                Expected output: 4999999950000000
+            </div>
+
+        </div>
+
+        <section class="content" id="features">
+
+            <h2 class="section-title">
+                Why Lumino?
+            </h2>
+
+            <p class="section-description">
+                A flexible language with a powerful
+                native foundation.
+            </p>
+
+            <div class="features">
+
+                <article class="feature">
+                    <div class="feature-number">01</div>
+                    <h3>Native Engine</h3>
+                    <p>
+                        Built with C++17, Lumino runs
+                        independently of Python and other
+                        language runtimes.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <div class="feature-number">02</div>
+                    <h3>LVM</h3>
+                    <p>
+                        The Lumino Virtual Machine executes
+                        optimized bytecode with specialized
+                        instructions for eligible workloads.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <div class="feature-number">03</div>
+                    <h3>LVS</h3>
+                    <p>
+                        The Lumino Value System combines
+                        typed values, dynamic values and
+                        arbitrary-precision integers.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <div class="feature-number">04</div>
+                    <h3>LPM</h3>
+                    <p>
+                        Extend your projects with the
+                        Lumino Package Manager and its
+                        package ecosystem.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <div class="feature-number">05</div>
+                    <h3>Resource Control</h3>
+                    <p>
+                        Monitor execution time, memory usage
+                        and virtual machine statistics with
+                        the built-in rescon module.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <div class="feature-number">06</div>
+                    <h3>Modular by Design</h3>
+                    <p>
+                        Initialize complete modules or use
+                        selected functions through Lumino's
+                        flexible module system.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <div class="feature-number">07</div>
+                    <h3>Unlimited Integers</h3>
+                    <p>
+                        Work with integers beyond the
+                        standard 64-bit range using
+                        native arbitrary-precision arithmetic.
+                    </p>
+                </article>
+
+                <article class="feature">
+                    <div class="feature-number">08</div>
+                    <h3>Developer Tools</h3>
+                    <p>
+                        Write Lumino code with VS Code
+                        syntax highlighting and standalone
+                        file execution.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="content" id="architecture">
+
+            <h2 class="section-title">
+                Under the hood
+            </h2>
+
+            <p class="section-description">
+                From source code to native execution.
+            </p>
+
+            <div class="architecture">
+
+                <div class="architecture-block">
+                    <strong>Lumino Source Code</strong>
+                    <span>.lmno files</span>
+                </div>
+
+                <div class="arrow">&darr;</div>
+
+                <div class="architecture-block">
+                    <strong>Lexer &amp; Parser</strong>
+                    <span>Source analysis and syntax tree</span>
+                </div>
+
+                <div class="arrow">&darr;</div>
+
+                <div class="architecture-block">
+                    <strong>Bytecode Compiler</strong>
+                    <span>Instruction generation and optimization</span>
+                </div>
+
+                <div class="arrow">&darr;</div>
+
+                <div class="architecture-block">
+                    <strong>LVM + LVS</strong>
+                    <span>Virtual machine and unified value system</span>
+                </div>
+
+                <div class="arrow">&darr;</div>
+
+                <div class="architecture-block">
+                    <strong>Native C++ Runtime</strong>
+                    <span>Execution, modules and system resources</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="download" id="download">
+
+            <h2>Start building.</h2>
+
+            <p>
+                Explore Lumino, write your first program
+                and discover a different way to code.
+            </p>
+
+            <div class="buttons">
+
+                <a class="button button-primary"
+                   href="https://github.com/JJCookieLabs-Group/LuminoLanguage/tree/native-2.4.51-lvm">
+                    Get Lumino
+                </a>
+
+                <a class="button button-secondary"
+                   href="https://jjcookielabs.github.io/index.html">
+                    Open Playground
+                </a>
+
+                <a class="button button-secondary"
+                   href="https://github.com/JJCookieLabs-Group/LuminoLanguage/blob/native-2.4.51-lvm/Guide-Lumino.md">
+                    Read the Guide
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <div>
+            <a href="#" class="logo">Lumino</a>
+            <p>
+                &copy; 2026 JJCookieLabs.
+                Lumino Language.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="https://github.com/JJCookieLabs-Group/LuminoLanguage">
+                GitHub
+            </a>
+            <a href="https://github.com/JJCookieLabs-Group/LuminoLanguage/issues">
+                Report an issue
+            </a>
+            <a href="https://jjcookielabs.github.io/index.html">
+                Playground
+            </a>
+        </div>
+
+    </footer>
+
+    <script>
+        async function copyCode(button) {
+            const code = document
+                .getElementById("lumino-code")
+                .textContent;
+
+            try {
+                await navigator.clipboard.writeText(code);
+                button.textContent = "Copied!";
+            } catch (error) {
+                button.textContent = "Copy failed";
+            }
+
+            setTimeout(() => {
+                button.textContent = "Copy";
+            }, 2000);
+        }
+    </script>
+
+</body>
 </html>
