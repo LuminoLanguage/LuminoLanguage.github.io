@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: JJCookieLabs-Group/LuminoLanguage
-          ref: 82672f4e4688ee041e604c45c2f466185a5ed8bf
+          ref: 880e42a433f69b92684608250d1cbb148c1b4d8a
           path: engine-source
           persist-credentials: false
       - uses: mymindstorm/setup-emsdk@v14
@@ -35,21 +35,21 @@ jobs:
           sudo apt-get install -y --no-install-recommends libboost-dev
           mkdir -p "$RUNNER_TEMP/boost-headers" out
           cp -a /usr/include/boost "$RUNNER_TEMP/boost-headers/"
-          python3 playground/Lumino/build/prepare_web.py engine-source
-      - name: Compile C++17 into WebAssembly
+          python3 playground/Lumino/build/prepare_250.py engine-source
+      - name: Compile C++23 into WebAssembly
         run: |
           set -euo pipefail
-          em++ -std=c++17 -O2 -fexceptions --no-entry \
+          em++ -std=c++23 -O2 -fexceptions --no-entry \
             -Iengine-source -I"$RUNNER_TEMP/boost-headers" \
             playground/Lumino/build/web_main.cpp -o out/lumino.js \
             -sMODULARIZE=1 -sEXPORT_NAME=createLumino -sENVIRONMENT=web,worker,node \
             -sEXPORTED_FUNCTIONS=_lumino_web_run -sEXPORTED_RUNTIME_METHODS=FS \
             -sFORCE_FILESYSTEM=1 -sEXIT_RUNTIME=0 -sALLOW_MEMORY_GROWTH=1 \
             -sINITIAL_MEMORY=33554432 -sMAXIMUM_MEMORY=134217728 -sSTACK_SIZE=4194304
-          node playground/Lumino/build/smoke.cjs out engine-source/tests/native/conversions.lmno engine-source/tests/native/{smanip_encode,relaxed_function_args,explicit_control_defaults,declaration_shortcuts,collection_shortcuts,clvs_collections,fixed_tuples,compact_lce,lvm_arithmetic,lvm_optimizations,lvm_specialized_calls,lvm_tight}.lmno
+          node playground/Lumino/build/smoke_250.cjs out engine-source/tests/native/conversions.lmno engine-source/tests/native/{smanip_encode,relaxed_function_args,explicit_control_defaults,declaration_shortcuts,collection_shortcuts,clvs_collections,fixed_tuples,compact_lce,lvm_arithmetic,lvm_optimizations,lvm_specialized_calls,lvm_tight,rc1_optimizations,rc2_optimizations,rc4_optimizations,hpe_calls,typed_codecs,adt_dict,lvs_unified,qma,multi_modules}.lmno
       - uses: actions/upload-artifact@v4
         with:
-          name: lumino-web-2456
+          name: lumino-web-250
           path: out/
           if-no-files-found: error
   publish:
@@ -64,7 +64,7 @@ jobs:
           ref: main
       - uses: actions/download-artifact@v4
         with:
-          name: lumino-web-2456
+          name: lumino-web-250
           path: staging
       - name: Publish only a validated browser build
         run: |
@@ -77,8 +77,8 @@ jobs:
           cp staging/lumino.js staging/lumino.wasm "$target/"
           js_hash=$(sha256sum "$target/lumino.js" | cut -d' ' -f1)
           wasm_hash=$(sha256sum "$target/lumino.wasm" | cut -d' ' -f1)
-          printf '{"engine":"2.4.56","build":"%s","source":"82672f4e4688ee041e604c45c2f466185a5ed8bf","jsSha256":"%s","wasmSha256":"%s","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters","optimized-lvm","compact-lvs","lce"]}\n' "$build" "$js_hash" "$wasm_hash" > playground/Lumino/wasm/manifest.json
-          python3 playground/Lumino/build/publish_2456.py
+          printf '{"engine":"2.5.0","build":"%s","source":"880e42a433f69b92684608250d1cbb148c1b4d8a","jsSha256":"%s","wasmSha256":"%s","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters","optimized-lvm","compact-lvs","lce","hpe","clvs-adt","qma","grouped-modules"]}\n' "$build" "$js_hash" "$wasm_hash" > playground/Lumino/wasm/manifest.json
+          python3 playground/Lumino/build/publish_250.py
           node --check playground/Lumino/static/playground.js
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
