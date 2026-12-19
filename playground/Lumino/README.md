@@ -1,6 +1,6 @@
 # Lumino Playground — 2.5.0
 
-The Playground supports 2.5.0, 2.4.56, 2.4.53, 2.4.51 and 2.3-dev3 C++17 WebAssembly builds and the original 2.1 Pyodide legacy engine. The default is the native browser engine once a verified build exists. If it is unavailable, the legacy engine remains usable. Existing source drafts are preserved; switching engines does not silently rewrite old list arguments to tuples.
+The Playground supports 2.5.0, 2.4.56, 2.4.53, 2.4.51 and 2.3-dev3 C++17 WebAssembly builds and the original 2.1 and 1.0.0 Pyodide legacy engines. The default is the native browser engine once a verified build exists. If it is unavailable, the legacy engine remains usable. Existing source drafts are preserved; switching engines does not silently rewrite old list arguments to tuples.
 
 ## Browser build
 
@@ -19,3 +19,7 @@ Manual checks: both engine modes, functions, big integers, OS, virtual files, st
 2.4.56 remains an archived validated browser engine. The original 2.4.53 browser build is preserved in the selector. The additional smoke tests exercise compact collections, fixed tuples, LCE, specialized calls and LVM integer/overflow semantics. Browser restrictions remain unchanged.
 
 2.5.0 is the default after a verified C++23 browser build. Regression tests cover HPE call parity, dense dictionaries, codecs, QMA and grouped module imports. Browser restrictions remain unchanged.
+
+## Lumino 1.0.0
+
+The original Python interpreter from the v1.0 archive is preserved byte-for-byte in `runtime-100/lumino.py`. The independent browser worker uses Pyodide 0.28.3 and loads the interpreter class without invoking the desktop CLI or its final pause. Select **1.0.0** to run original `.lum` files using `maincode`, with console input provided before execution. Hello World, loops, input and the original pyramid are included. The 1.0 editor draft is separate from the modern draft. Check is unavailable because the original interpreter has no standalone syntax checker; Run executes the real interpreter. The same output and time limits apply.
