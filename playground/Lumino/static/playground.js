@@ -25,13 +25,14 @@ const currentExamples={...nativeExamples,rescon:'addm //lumlan//\naddm //rescon/
 const modernExamples={...currentExamples,
  syntax:'addm //lumlan//\nlumlan.init()\n\nconst MAX:(int)=5\nlist results:(int)\ntuple point:(int)=(2,3)\nset ids:(int)={1,2,2,3}\ndict data={"active":TRUE}\nlumlan.defin("power",(x:(int),n:(int).default(2)),return:(int)):{\n    <"power">:return x**n\n}\nfor(i:(int)=0,i<MAX,i++):{\n    if(i==2):{<"for">:continue}\n    results.append(function("power",(i)))\n}\nlumlan.cprint(results,"\\n",point,"\\n",ids,"\\n",data,"\\n")\n',
  encoding:'addm //lumlan//\naddm //smanip//\nlumlan.init()\nsmanip.init()\nvar message:(string)="Hello Lumino!"\nlumlan.cprint(message.smanip.encode("base64"),"\\n")\nlumlan.cprint(message.smanip.encode("utf-8"),"\\n")\n'};
+const examples260={"hello":"addm //Console//\nConsole.init()\nConsole.println(\"Hello World!\")\n","loop":"addm //Console//\nConsole.init()\nfor(var i:(int)=1,i<=10,i++):{Console.println(\"Number: \",i)}\n","function":"addm //Console//\nConsole.init()\nfunction square(x:(int); return:(int)):{return x*x}\nConsole.println(square(12))\n","math":"addm //Console, math//\n#[Console, math]#.init()\nConsole.println(math.sqrt(144))\n","input":"addm //Console//\nConsole.init()\nvar name:(string)=Console.question(\"Your name: \")\nConsole.println(\"Hello, \",name,\"!\")\n","files":"addm //Console, filemgr//\n#[Console, filemgr]#.init()\nfilemgr.write(\"hello.txt\",\"Hello from a virtual file!\")\nConsole.println(filemgr.read(\"hello.txt\"))\n","class":"addm //Console//\nConsole.init()\nclass Counter:{\n    var value:(int)=0\n    function inc(; return:(VOID)):{self.value++}\n}\ndynamique c=Counter()\nc.inc()\nConsole.println(c.value)\n","bigint":"addm //Console//\nConsole.init()\nConsole.println(2**256)\n","conversions":"addm //Console//\nConsole.init()\nvar data:(dct)='{\"name\":\"Lumino\"}'.dict()\nConsole.println(data[\"name\"])\n","os":"addm //Console, OS//\nConsole.init()\nConsole.println(OS.platform())\nConsole.println(OS.getcwd())\n","syntax":"addm //Console, pkgExtension//\n#[Console, pkgExtension]#.init()\nfunction power(x:(int); return:(int)):{return x*x}\npkgExtension.defin(\"double\",(x:(int)),return:(int)):{return x*2}\nConsole.println(power(5))\nConsole.println(pkgExtension.method(\"double\",(21,)))\n","encoding":"addm //Console, smanip//\n#[Console, smanip]#.init()\nConsole.println(\"Hello Lumino!\".smanip.encode(\"base64\"))\n","rescon":"addm //Console, rescon//\n#[Console, rescon]#.init()\nConsole.println(rescon.elapsed())\n","website":"addm //lumWebsite// as //lw//\nlw.init()\nlw.title(\"My Lumino website\")\nlw.text(\"Hello World!\")\nlw.export(\"index.html\")\n"};
 let examples=modernExamples;
 const DRAFT="jjc_lumino_draft_v1",THEME="jjc_lumino_theme_v1",ENGINE="jjc_lumino_engine_v2",MAX=100000;
 function get(key){try{return localStorage.getItem(key);}catch{return null;}}
 function set(key,value){try{localStorage.setItem(key,value);return true;}catch{return false;}}
 function status(text,kind=""){$("status").textContent=text;$("status").className=kind;}
 function escapeHTML(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-const tokens=/\^[\s\S]*?(?:\^|$)|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/[A-Za-z_]\w*\/\/|#[A-Za-z_]\w*#|\b(?:addm|as|from|use|var|const|tmp|global|int|float|string|str|char|byte|bytes|bool|lst|dct|list|dict|tuple|set|complex|any|void|VOID|TRUE|FALSE|NULL|if|else|switch|case|default|while|for|in|break|continue|pass|return|try|except|finally|raise|assert|enum|lambda|function|class|defin|AND|OR|NOT|BAND|BOR|XOR|BNOT|LSHIFT|RSHIFT)\b|\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b|==|!=|<=|>=|\/%|\+\+|--|\*\*|[+\-*\/%<>=!]/g;
+const tokens=/\^[\s\S]*?(?:\^|$)|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/[A-Za-z_]\w*\/\/|#[A-Za-z_]\w*#|\b(?:addm|as|from|use|load|dynamique|extends|super|self|var|const|tmp|global|int|float|string|str|char|byte|bytes|bool|lst|dct|list|dict|tuple|set|complex|any|void|VOID|TRUE|FALSE|NULL|if|else|switch|case|default|while|for|in|break|continue|pass|return|try|except|finally|raise|assert|enum|lambda|function|class|defin|AND|OR|NOT|BAND|BOR|XOR|BNOT|LSHIFT|RSHIFT)\b|\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b|==|!=|<=|>=|\/%|\+\+|--|\*\*|[+\-*\/%<>=!]/g;
 function color(s){
  let html="",last=0;
  for(const m of s.matchAll(tokens)){
@@ -52,7 +53,7 @@ function refresh(save=true){
  const n=s.split("\n").length;
  numbers.textContent=Array.from({length:n},(_,i)=>i+1).join("\n");
  $("count").textContent=n+(n===1?" line":" lines");
- if(save)$("dirty").textContent=set(currentEngine==="v100"?DRAFT+"-100":DRAFT,s)?"Saved locally":"Not saved";
+ if(save)$("dirty").textContent=set(currentEngine==="v260"?DRAFT+"-260":currentEngine==="v100"?DRAFT+"-100":DRAFT,s)?"Saved locally":"Not saved";
  cursor();syncScroll();
 }
 function replaceSource(s){code.value=s.slice(0,MAX);refresh();code.focus();}
@@ -67,7 +68,7 @@ code.addEventListener("keydown",e=>{
 });
 $("examples").onchange=()=>{
  const key=$("examples").value;
- if(examples[key]&&(!code.value.trim()||[...Object.values(examples100),...Object.values(legacyExamples),...Object.values(nativeExamples),...Object.values(currentExamples),...Object.values(modernExamples)].includes(code.value)||confirm("Replace the current draft with this example?"))) {
+ if(examples[key]&&(!code.value.trim()||[...Object.values(examples100),...Object.values(legacyExamples),...Object.values(nativeExamples),...Object.values(currentExamples),...Object.values(modernExamples),...Object.values(examples260)].includes(code.value)||confirm("Replace the current draft with this example?"))) {
    replaceSource(examples[key]);if(key==="input")stdin.value="Lumino";if(key==="pyramid")stdin.value="5";
  }
  $("examples").value="";
@@ -89,28 +90,28 @@ $("theme").onclick=()=>{const t=document.documentElement.dataset.theme==="light"
 $("clear").onclick=()=>{output.textContent="";};
 let worker=null,timer=null,runId=0,browserBuild=null,currentEngine="native",generatedHTML="";
 const engine=$("engine"),rawRoot="https://raw.githubusercontent.com/LuminoLanguage/LuminoLanguage.github.io/main/playground/Lumino/wasm/";
-const builds={native:{"engine":"2.5.0","build":"build-49890638217","source":"880e42a433f69b92684608250d1cbb148c1b4d8a","jsSha256":"f2381fdbd7e55a5195128d5ebca5e766914193ffb1b2ff85f4f5716eb234f315","wasmSha256":"f40aaea1a61acdf21847c54116cc3226169db978e768a8d64eba873c7027c199","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters","optimized-lvm","compact-lvs","lce","hpe","clvs-adt","qma","grouped-modules"]},v2456:{"engine":"2.4.56","build":"build-49889914466","source":"82672f4e4688ee041e604c45c2f466185a5ed8bf","jsSha256":"0d7242dbcfe73c01881b15eee8bfa56fc1e93c811cb9611ed26fa90729f9f2b9","wasmSha256":"0c0bc73353e85576c2ce4d6fbff930f9bea5ca98573680e892d01d397421fc11","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters","optimized-lvm","compact-lvs","lce"]},v2453:{"engine":"2.4.53","build":"build-48416398813","source":"0b442e5924757b10bdd1e7078562b19ac751bb6d","jsSha256":"0155e3565ad876f809a723af36747124c67bd03c129b1ed91323bedb63fd1179","wasmSha256":"0efdc7e6edd70aa85b8179f12f061d286be13de21639a140ab2f8a34b8a00d1c","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters"]},v2451:{"engine":"2.4.51","build":"build-48297475474","source":"a3cc984ebd644e4bb050ae452da9b327f9f65b9b","jsSha256":"0155e3565ad876f809a723af36747124c67bd03c129b1ed91323bedb63fd1179","wasmSha256":"ba3ef3d5bdfe2d7e36fa0e7e28cd8a25ba520ef7a987c10cd7a7fea5f36a6ad6","features":["string-conversions"]},dev3:{"engine":"2.3-dev3","build":"build-47693716105","source":"aa3543f862c146c80c54c52c6463d151fcc5ef43","jsSha256":"6323628ad89ffb0a9e086e5f63eec125fcd91d69245a810c19b0dcb36bf5b86b","wasmSha256":"202ed2a42ade910499c9951c01b9f1b41955ff8615de5132db859f4ac5818c19","features":["string-conversions"]}};
+const builds={v260:{"engine":"2.6.0","build":"build-51818648720","source":"7816d8cf816e4015e44df31ca2e4ea2e1d2f6f1d","jsSha256":"48246c636041b2af714c597630676c248ac0a768145dd4d24fe142176031c628","wasmSha256":"60efa2a6ac10dfb9d2e63d99ecf0cd70cbc27adaf151c1237bbc587980ae65d0","features":["strict-console","ordinary-functions","string-conversions","virtual-files","static-website","compact-lvs"]},native:{"engine":"2.5.0","build":"build-49890638217","source":"880e42a433f69b92684608250d1cbb148c1b4d8a","jsSha256":"f2381fdbd7e55a5195128d5ebca5e766914193ffb1b2ff85f4f5716eb234f315","wasmSha256":"f40aaea1a61acdf21847c54116cc3226169db978e768a8d64eba873c7027c199","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters","optimized-lvm","compact-lvs","lce","hpe","clvs-adt","qma","grouped-modules"]},v2456:{"engine":"2.4.56","build":"build-49889914466","source":"82672f4e4688ee041e604c45c2f466185a5ed8bf","jsSha256":"0d7242dbcfe73c01881b15eee8bfa56fc1e93c811cb9611ed26fa90729f9f2b9","wasmSha256":"0c0bc73353e85576c2ce4d6fbff930f9bea5ca98573680e892d01d397421fc11","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters","optimized-lvm","compact-lvs","lce"]},v2453:{"engine":"2.4.53","build":"build-48416398813","source":"0b442e5924757b10bdd1e7078562b19ac751bb6d","jsSha256":"0155e3565ad876f809a723af36747124c67bd03c129b1ed91323bedb63fd1179","wasmSha256":"0efdc7e6edd70aa85b8179f12f061d286be13de21639a140ab2f8a34b8a00d1c","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters"]},v2451:{"engine":"2.4.51","build":"build-48297475474","source":"a3cc984ebd644e4bb050ae452da9b327f9f65b9b","jsSha256":"0155e3565ad876f809a723af36747124c67bd03c129b1ed91323bedb63fd1179","wasmSha256":"ba3ef3d5bdfe2d7e36fa0e7e28cd8a25ba520ef7a987c10cd7a7fea5f36a6ad6","features":["string-conversions"]},dev3:{"engine":"2.3-dev3","build":"build-47693716105","source":"aa3543f862c146c80c54c52c6463d151fcc5ef43","jsSha256":"6323628ad89ffb0a9e086e5f63eec125fcd91d69245a810c19b0dcb36bf5b86b","wasmSha256":"202ed2a42ade910499c9951c01b9f1b41955ff8615de5132db859f4ac5818c19","features":["string-conversions"]}};
 function selectEngine(value,remember=false){
- if(!["native","v2456","v2453","v2451","dev3","legacy","v100"].includes(value))value="native";
+ if(!["v260","native","v2456","v2453","v2451","dev3","legacy","v100"].includes(value))value="native";
  const previous=currentEngine;
  currentEngine=value;engine.value=value;
- if((previous==="v100")!==(value==="v100")){
-   code.value=get(value==="v100"?DRAFT+"-100":DRAFT)??(value==="v100"?examples100.hello:modernExamples.hello);refresh(false);$("dirty").textContent="Local draft";
+ if((previous==="v100")!==(value==="v100")||(previous==="v260")!==(value==="v260")){
+   code.value=get(value==="v260"?DRAFT+"-260":value==="v100"?DRAFT+"-100":DRAFT)??(value==="v260"?examples260.hello:value==="v100"?examples100.hello:modernExamples.hello);refresh(false);$("dirty").textContent="Local draft";
  }
  $("filename").textContent=value==="v100"?"main.lum":"main.lmno";
  $("download").textContent=value==="v100"?"Save .lum":"Save .lmno";
  $("check").title=value==="v100"?"Lumino 1.0 has no standalone syntax checker":"";
- $("stdin-note").textContent=value==="v100"?"For mc.cscann(). Enter space-separated values per line.":"For lumlan.cscan(). Each run uses a fresh virtual filesystem.";
+ $("stdin-note").textContent=value==="v100"?"For mc.cscann(). Enter space-separated values per line.":"For Console.scan/question in 2.6.0; lumlan.cscan in older versions. Each run uses a fresh virtual filesystem.";
  browserBuild=builds[value]||null;
- examples=value==="v100"?examples100:(value==="native"||value==="v2456"||value==="v2453")?modernExamples:value==="v2451"?currentExamples:value==="dev3"?nativeExamples:legacyExamples;
+ examples=value==="v260"?examples260:value==="v100"?examples100:(value==="native"||value==="v2456"||value==="v2453")?modernExamples:value==="v2451"?currentExamples:value==="dev3"?nativeExamples:legacyExamples;
  for(const option of $("examples").querySelectorAll("[data-native]")){option.hidden=value==="legacy"||value==="v100";option.disabled=option.hidden;}
- for(const option of $("examples").querySelectorAll("[data-current]")){option.hidden=value!=="native"&&value!=="v2456"&&value!=="v2453"&&value!=="v2451";option.disabled=option.hidden;}
- for(const option of $("examples").querySelectorAll("[data-2453]")){option.hidden=value!=="native"&&value!=="v2456"&&value!=="v2453";option.disabled=option.hidden;}
+ for(const option of $("examples").querySelectorAll("[data-current]")){option.hidden=value!=="v260"&&value!=="native"&&value!=="v2456"&&value!=="v2453"&&value!=="v2451";option.disabled=option.hidden;}
+ for(const option of $("examples").querySelectorAll("[data-2453]")){option.hidden=value!=="v260"&&value!=="native"&&value!=="v2456"&&value!=="v2453";option.disabled=option.hidden;}
  for(const option of $("examples").querySelectorAll("[data-after100]")){option.hidden=value==="v100";option.disabled=option.hidden;}
  for(const option of $("examples").querySelectorAll("[data-only100]")){option.hidden=value!=="v100";option.disabled=option.hidden;}
  $("run").disabled=false;$("check").disabled=value==="v100";
  $("engine-title").textContent=browserBuild?"LUMINO "+browserBuild.engine+" · C++ WEBASSEMBLY":value==="v100"?"LUMINO 1.0.0 · ORIGINAL PYTHON RUNTIME":"LUMINO 2.1 · LEGACY PLAYGROUND";
- $("engine-note").textContent=browserBuild?"Real C++ browser engine. Virtual files only; desktop modules and host resource metrics may be unavailable.":value==="v100"?"Original maincode interpreter (.lum). Syntax Check is unavailable; choose an example and press Run.":"Legacy Python engine.";
+ $("engine-note").textContent=browserBuild?"Real C++ browser engine. Virtual files only; multitasks, desktop modules and host resource metrics are unavailable.":value==="v100"?"Original maincode interpreter (.lum). Syntax Check is unavailable; choose an example and press Run.":"Legacy Python engine.";
  if(remember)set(ENGINE,value);
 }
 engine.onchange=()=>{if(!worker){selectEngine(engine.value,true);clearPreview();}};

@@ -23,3 +23,5 @@ Manual checks: both engine modes, functions, big integers, OS, virtual files, st
 ## Lumino 1.0.0
 
 The original Python interpreter from the v1.0 archive is preserved byte-for-byte in `runtime-100/lumino.py`. The independent browser worker uses Pyodide 0.28.3 and loads the interpreter class without invoking the desktop CLI or its final pause. Select **1.0.0** to run original `.lum` files using `maincode`, with console input provided before execution. Hello World, loops, input and the original pyramid are included. The 1.0 editor draft is separate from the modern draft. Check is unavailable because the original interpreter has no standalone syntax checker; Run executes the real interpreter. The same output and time limits apply.
+
+Lumino 2.6.0 is a separately selectable validated WASM build (strict Console syntax); 2.5.0 remains default. Multitasks, native debugger, host metrics, native packages, shell commands and servers require desktop. Browser file system is virtual.
