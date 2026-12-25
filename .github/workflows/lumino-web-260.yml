@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: JJCookieLabs-Group/LuminoLanguage
-          ref: 9d1830caf4a5870f839794a50bee3f7744d882ca
+          ref: 79d3efa0b36640713742a342edd226bd335d3970
           path: engine-source
           persist-credentials: false
       - uses: mymindstorm/setup-emsdk@v14
@@ -46,7 +46,7 @@ jobs:
             -sEXPORTED_FUNCTIONS=_lumino_web_run -sEXPORTED_RUNTIME_METHODS=FS \
             -sFORCE_FILESYSTEM=1 -sEXIT_RUNTIME=0 -sALLOW_MEMORY_GROWTH=1 \
             -sINITIAL_MEMORY=33554432 -sMAXIMUM_MEMORY=134217728 -sSTACK_SIZE=4194304
-          node playground/Lumino/build260/smoke_260.cjs out
+          node playground/Lumino/build260/smoke_260.cjs out engine-source
       - uses: actions/upload-artifact@v4
         with:
           name: lumino-web-260
@@ -77,7 +77,7 @@ jobs:
           cp staging/lumino.js staging/lumino.wasm "$target/"
           js_hash=$(sha256sum "$target/lumino.js" | cut -d' ' -f1)
           wasm_hash=$(sha256sum "$target/lumino.wasm" | cut -d' ' -f1)
-          printf '{"engine":"2.6.0","build":"%s","source":"9d1830caf4a5870f839794a50bee3f7744d882ca","jsSha256":"%s","wasmSha256":"%s","features":["strict-console","ordinary-functions","string-conversions","virtual-files","static-website","compact-lvs","direct-from-use"]}\n' "$build" "$js_hash" "$wasm_hash" > playground/Lumino/wasm/manifest-260.json
+          printf '{"engine":"2.6.0","build":"%s","source":"79d3efa0b36640713742a342edd226bd335d3970","jsSha256":"%s","wasmSha256":"%s","features":["strict-console","ordinary-functions","string-conversions","virtual-files","static-website","compact-lvs","direct-from-use","local-register-lvm"]}\n' "$build" "$js_hash" "$wasm_hash" > playground/Lumino/wasm/manifest-260.json
           python3 playground/Lumino/build260/publish_260.py
           node --check playground/Lumino/static/playground.js
           git config user.name 'github-actions[bot]'
