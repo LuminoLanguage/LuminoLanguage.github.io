@@ -28,7 +28,11 @@ assert(filemgr.read("data.txt")=="virtual")
 Console.println("OK")`,"你好\n");
  assert.equal(a.code,0,JSON.stringify(a));assert.equal(a.out,"OK\n");
  const b=await run('addm //Console//\nConsole.init()\nConsole.println("Hello World!")');assert.equal(b.code,0,JSON.stringify(b));assert.equal(b.out,"Hello World!\n");
+ const direct=await run('from //math// load {sqrt}\nfrom #Console# use {println(sqrt(49))}\nassert(from #math# use {sqrt(81)}==9)');assert.equal(direct.code,0,JSON.stringify(direct));assert.equal(direct.out,"7.0\n");
  for(const [src,err] of [
+ ["from #OS# use {system(\"echo blocked\")}",/requires desktop/],
+ ["from #multitasks# use {thread}",/requires desktop/],
+ ["from #time# use {sleep(1)}",/requires desktop/],
  ["addm //OS//\nOS.system(\"echo blocked\")",/requires desktop/],
  ["addm //multitasks//\nmultitasks.init()",/requires desktop/],
  ["addm //time//\ntime.init()\ntime.sleep(1)",/requires desktop/],
