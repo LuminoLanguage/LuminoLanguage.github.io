@@ -4,7 +4,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 manifest=json.loads((root/"Lumino/wasm/manifest-260.json").read_text())
 assert manifest["engine"]=="2.6.0"
-assert manifest["source"]=="7816d8cf816e4015e44df31ca2e4ea2e1d2f6f1d"
+assert manifest["source"]=="9d1830caf4a5870f839794a50bee3f7744d882ca"
 assert re.fullmatch(r"build-\d+",manifest["build"])
 for name,key in [("lumino.js","jsSha256"),("lumino.wasm","wasmSha256")]:
     p=root/"Lumino/wasm"/manifest["build"]/name
