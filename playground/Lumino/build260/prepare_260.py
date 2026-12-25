@@ -52,3 +52,7 @@ for name, signature, body in [
     s, count = re.subn(signature + r'\{\n#ifdef _WIN32\n.*?\n#endif\n\}', lambda m: m.group(0).split('{\n')[0]+'{'+body+'}', s, flags=re.S)
     if count != 1: raise SystemExit('Unexpected rescon source: '+name)
 p.write_text(s, encoding='utf-8')
+
+# shared_ptr::unique was removed in C++20; libc++ correctly omits it.
+edit('native_lvs_values.hpp', 'if(!data.unique())data=make_shared<Data>(*data);', 'if(data.use_count()!=1)data=make_shared<Data>(*data);')
+edit('native_lvs_values.hpp', 'if(!data.unique())data=make_shared<Storage>(*data);', 'if(data.use_count()!=1)data=make_shared<Storage>(*data);')
