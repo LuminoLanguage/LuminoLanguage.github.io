@@ -1,0 +1,13 @@
+{
+  "candidate": "2.6.1 experimental",
+  "source": "394b6dc45960e02b3619a8e40fe33690dfcf289e",
+  "vmModes": [
+    "Generic",
+    "Typed",
+    "Optimized"
+  ],
+  "sha256": {
+    "lumino.js": "4d6603af457114e4269e497a4c5c7a27469b60e13ac84af7df898f4e69a1573c",
+    "lumino.wasm": "56be00cb33efe1a4feefde4d8f7d1f24effc1272cf53fe88fda0c0299e71f105"
+  }
+}

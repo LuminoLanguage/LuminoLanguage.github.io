@@ -1,0 +1,4 @@
+BROWSER_PASS mode 2 Hello World + user input
+BROWSER_PASS mode 1 Hello World + user input
+BROWSER_PASS mode 0 Hello World + user input
+WASM_261_BROWSER_OK

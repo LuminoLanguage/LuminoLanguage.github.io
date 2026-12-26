@@ -1,0 +1,19 @@
+WASM_RUNTIME_CONTRACT_OK: math, arity, unchanged invalid-operation state, diagnostics
+WASM_LVM_LOCAL_OK LOCAL_CALL_LOOPS 8
+LOCAL_CALLS 97
+LOCAL_OPS 482
+LOCAL_REGRESSION_OK
+ is_prime(104729)       | x50000   | résultat = TRUE            | temps =    60.83 ms
+remove_duplicates      | x100000  | résultat = [10, 5, 20, 8, 15, 2, 99, 42, 1, 100, 7] | temps =    32.27 ms
+second_smallest        | x100000  | résultat = 2               | temps =    28.24 ms
+countdown_even(1000)   | x10000   | résultat = 250500          | temps =    18.38 ms
+count_vowels           | x10000   | résultat = 110             | temps =    11.81 ms
+second_largest         | x100000  | résultat = 99              | temps =    25.70 ms
+Temps total            |   178.64 ms
+Boucles optimisées : 370006
+Boucles génériques : 0
+Instructions génériques : 259
+Appels rapides : 570000
+Boucles natives : 60006
+
+WASM_260_OK: strict syntax, console Unicode/input, strings, bigint, collections, virtual files, static website, errors and browser restrictions

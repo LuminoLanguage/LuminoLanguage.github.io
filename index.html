@@ -649,7 +649,7 @@
             </div>
 
             <p style="font-size:14px;color:var(--secondary);margin-top:24px">
-                <a href="#changelog" style="text-decoration:underline;font-weight:bold">Explore the 2.6.1 development preview &rarr;</a>
+                <a href="#changelog" style="text-decoration:underline;font-weight:bold">Explore the 2.6.1 development preview &rarr;</a> · <a href="./playground/preview-2.6.1/" style="text-decoration:underline">Try experimental WASM</a>
             </p>
         </section>
 
@@ -859,7 +859,7 @@ main()</code></pre>
                     <li>Faster Generic VM scalar operations, calls and collection loops.</li>
                     <li>Guarded method and loop optimizations with compatible fallback behavior.</li>
                     <li>Native Unicode scanning, local rank selection and expanded differential tests.</li>
-                    <li>The Windows/Linux VM comparison passed 190 CTest cases and 281 complex/stress executions on each OS. LPM version routing passed. The separate native Windows workflow failed two legacy register-backend assertions (register_linear and any_recurrence counters); the WebAssembly preview is under validation.</li>
+                    <li>The Windows/Linux VM comparison passed 190 CTest cases and 281 complex/stress executions on each OS. LPM version routing passed. The separate native Windows workflow failed two legacy register-backend assertions (register_linear and any_recurrence counters); the separate WebAssembly preview passed all 45 mode-specific regression checks and Chrome execution, console-input and syntax checks.</li>
                 </ul>
                 <div class="ci-results" aria-label="GitHub Actions benchmark results">
                     <div class="ci-card"><strong>Windows x64 · CI</strong>Generic VM: 939.52 ms<br>Optimized VM: 91.21 ms</div>
@@ -871,7 +871,8 @@ main()</code></pre>
                     <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/commit/394b6dc45960e02b3619a8e40fe33690dfcf289e">Frozen source</a>
                     <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/actions/runs/51917199601">Windows / Linux checks</a>
                     <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/actions/runs/51917199488">Native Windows check</a>
-                    <a class="button button-secondary" href="https://github.com/LuminoLanguage/LuminoLanguage.github.io/actions/runs/51917913812">WASM preview build</a>
+                    <a class="button button-secondary" href="https://github.com/LuminoLanguage/LuminoLanguage.github.io/actions/runs/51918653709">WASM preview test results</a>
+                    <a class="button button-primary" href="./playground/preview-2.6.1/">Try 2.6.1 experimental WASM</a>
                     <a class="button button-secondary" href="./playground/">Try stable Playground</a>
                 </div>
             </div>

@@ -1,0 +1,85 @@
+PASS Generic generic_phase7_class.lmno PHASE7A_CLASS_OK
+PASS Generic generic_phase7_class_args.lmno PHASE7B_CLASS_ARGS_OK
+PASS Generic generic_phase7_rank.lmno PHASE7F_RANK_OK
+PASS Generic lvm_local.lmno LOCAL_REGRESSION_OK
+PASS Generic matrix_nested_lists checksum 7581 ms 22.132013000000008 optimized 0 generic 626 local 0
+PASS Generic graph_bfs_dict_set checksum 127065 ms 3.881746999999991 optimized 0 generic 182 local 0
+PASS Generic recursive_merge_sort checksum 427951200 ms 24.80943899999999 optimized 0 generic 1534 local 0
+PASS Generic memoized_bigint_recursion checksum 64202014863723094126901777428873111802307548623680 ms 3.8212199999999585 optimized 0 generic 0 local 0
+PASS Generic objects_closures_aliases checksum 982163 ms 7.074296999999952 optimized 0 generic 1 local 0
+PASS Generic nested_copies_cycles checksum 349 ms 0.4434300000000224 optimized 0 generic 0 local 0
+PASS Generic unicode_histogram checksum 8100 ms 14.171493999999951 optimized 0 generic 2 local 0
+PASS Generic bigint_mixed_arithmetic checksum -204483007911147613058811262502914280322241338228777160583126094 ms 1.061620999999957 optimized 0 generic 1 local 0
+PASS Generic nested_errors_finally checksum 11278500 ms 0.9768850000000384 optimized 0 generic 1 local 0
+PASS Generic optimized_and_fallback checksum 1190530954 ms 13.435184000000099 optimized 0 generic 1 local 0
+PASS Generic classic duel
+is_prime(104729)       | x50000   | résultat = TRUE            | temps =   110.24 ms
+remove_duplicates      | x100000  | résultat = [10, 5, 20, 8, 15, 2, 99, 42, 1, 100, 7] | temps =   119.19 ms
+second_smallest        | x100000  | résultat = 2               | temps =   200.83 ms
+countdown_even(1000)   | x10000   | résultat = 250500          | temps =    46.80 ms
+count_vowels           | x10000   | résultat = 110             | temps =    56.85 ms
+second_largest         | x100000  | résultat = 99              | temps =   212.10 ms
+Temps total            |   747.75 ms
+Boucles optimisées : 0
+Boucles génériques : 370006
+Instructions génériques : 167530289
+Appels rapides : 0
+Boucles natives : 0
+
+PASS Typed generic_phase7_class.lmno PHASE7A_CLASS_OK
+PASS Typed generic_phase7_class_args.lmno PHASE7B_CLASS_ARGS_OK
+PASS Typed generic_phase7_rank.lmno PHASE7F_RANK_OK
+PASS Typed lvm_local.lmno LOCAL_REGRESSION_OK
+PASS Typed matrix_nested_lists checksum 7581 ms 21.711449999999964 optimized 24 generic 602 local 0
+PASS Typed graph_bfs_dict_set checksum 127065 ms 1.7864830000000609 optimized 0 generic 182 local 0
+PASS Typed recursive_merge_sort checksum 427951200 ms 24.68959599999998 optimized 0 generic 1534 local 0
+PASS Typed memoized_bigint_recursion checksum 64202014863723094126901777428873111802307548623680 ms 2.7703430000001195 optimized 0 generic 0 local 0
+PASS Typed objects_closures_aliases checksum 982163 ms 6.155579999999938 optimized 0 generic 1 local 0
+PASS Typed nested_copies_cycles checksum 349 ms 0.0987129999998615 optimized 0 generic 0 local 0
+PASS Typed unicode_histogram checksum 8100 ms 7.053551000000047 optimized 0 generic 2 local 0
+PASS Typed bigint_mixed_arithmetic checksum -204483007911147613058811262502914280322241338228777160583126094 ms 1.0967690000001085 optimized 0 generic 1 local 0
+PASS Typed nested_errors_finally checksum 11278500 ms 0.8365740000000343 optimized 0 generic 1 local 0
+PASS Typed optimized_and_fallback checksum 1190530954 ms 2.9622409999998656 optimized 1 generic 0 local 0
+PASS Typed classic duel
+is_prime(104729)       | x50000   | résultat = TRUE            | temps =   515.36 ms
+remove_duplicates      | x100000  | résultat = [10, 5, 20, 8, 15, 2, 99, 42, 1, 100, 7] | temps =   450.56 ms
+second_smallest        | x100000  | résultat = 2               | temps =   542.32 ms
+countdown_even(1000)   | x10000   | résultat = 250500          | temps =    64.39 ms
+count_vowels           | x10000   | résultat = 110             | temps =  1450.01 ms
+second_largest         | x100000  | résultat = 99              | temps =   559.51 ms
+Temps total            |  3582.63 ms
+Boucles optimisées : 370000
+Boucles génériques : 6
+Instructions génériques : 9900289
+Appels rapides : 0
+Boucles natives : 10000
+
+PASS Optimized generic_phase7_class.lmno PHASE7A_CLASS_OK
+PASS Optimized generic_phase7_class_args.lmno PHASE7B_CLASS_ARGS_OK
+PASS Optimized generic_phase7_rank.lmno PHASE7F_RANK_OK
+PASS Optimized lvm_local.lmno LOCAL_REGRESSION_OK
+PASS Optimized matrix_nested_lists checksum 7581 ms 24.086848999999688 optimized 24 generic 602 local 0
+PASS Optimized graph_bfs_dict_set checksum 127065 ms 1.6846570000002004 optimized 0 generic 182 local 0
+PASS Optimized recursive_merge_sort checksum 427951200 ms 19.95548799999991 optimized 0 generic 1534 local 0
+PASS Optimized memoized_bigint_recursion checksum 64202014863723094126901777428873111802307548623680 ms 3.0549979999996424 optimized 0 generic 0 local 0
+PASS Optimized objects_closures_aliases checksum 982163 ms 6.631936999999866 optimized 0 generic 1 local 0
+PASS Optimized nested_copies_cycles checksum 349 ms 0.11645900000001319 optimized 0 generic 0 local 0
+PASS Optimized unicode_histogram checksum 8100 ms 6.92730700000066 optimized 0 generic 2 local 0
+PASS Optimized bigint_mixed_arithmetic checksum -204483007911147613058811262502914280322241338228777160583126094 ms 1.0138920000004603 optimized 0 generic 1 local 0
+PASS Optimized nested_errors_finally checksum 11278500 ms 0.8425100000000185 optimized 0 generic 1 local 0
+PASS Optimized optimized_and_fallback checksum 1190530954 ms 3.154555000000059 optimized 1 generic 0 local 0
+PASS Optimized classic duel
+is_prime(104729)       | x50000   | résultat = TRUE            | temps =    49.66 ms
+remove_duplicates      | x100000  | résultat = [10, 5, 20, 8, 15, 2, 99, 42, 1, 100, 7] | temps =    31.02 ms
+second_smallest        | x100000  | résultat = 2               | temps =    27.07 ms
+countdown_even(1000)   | x10000   | résultat = 250500          | temps =    18.43 ms
+count_vowels           | x10000   | résultat = 110             | temps =    11.96 ms
+second_largest         | x100000  | résultat = 99              | temps =    25.28 ms
+Temps total            |   163.80 ms
+Boucles optimisées : 370006
+Boucles génériques : 0
+Instructions génériques : 259
+Appels rapides : 570000
+Boucles natives : 60006
+
+WASM_261_ALL_OK 45 runs, three VM modes
