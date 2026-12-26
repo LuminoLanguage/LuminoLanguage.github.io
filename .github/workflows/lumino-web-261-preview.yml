@@ -1,0 +1,99 @@
+name: Lumino 2.6.1 experimental WASM preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [wasm-2.6.1-preview]
+    paths:
+      - '.github/workflows/lumino-web-261-preview.yml'
+      - 'playground/Lumino/build261-preview/**'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: JJCookieLabs-Group/LuminoLanguage
+          ref: 394b6dc45960e02b3619a8e40fe33690dfcf289e
+          path: engine-source
+          persist-credentials: false
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '4.0.10'
+      - name: Verify source and prepare browser-only build
+        run: |
+          set -euo pipefail
+          test "$(git -C engine-source rev-parse HEAD)" = "394b6dc45960e02b3619a8e40fe33690dfcf289e"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libboost-dev
+          mkdir -p "$RUNNER_TEMP/boost-headers" out
+          cp -a /usr/include/boost "$RUNNER_TEMP/boost-headers/"
+          python3 playground/Lumino/build260/prepare_260.py engine-source
+          python3 playground/Lumino/build261-preview/generate_cases.py engine-source cases
+      - name: Compile experimental C++ engine into WebAssembly
+        run: |
+          set -euo pipefail
+          em++ -std=c++23 -O2 -fexceptions --no-entry \
+            -Iengine-source -I"$RUNNER_TEMP/boost-headers" \
+            playground/Lumino/build261-preview/web_main_261.cpp -o out/lumino.js \
+            -sMODULARIZE=1 -sEXPORT_NAME=createLumino -sENVIRONMENT=web,worker,node \
+            -sEXPORTED_FUNCTIONS=_lumino_web_run,_lumino_web_run_mode -sEXPORTED_RUNTIME_METHODS=FS \
+            -sFORCE_FILESYSTEM=1 -sEXIT_RUNTIME=0 -sALLOW_MEMORY_GROWTH=1 \
+            -sINITIAL_MEMORY=33554432 -sMAXIMUM_MEMORY=134217728 -sSTACK_SIZE=4194304
+      - name: Existing browser compatibility and regression suite
+        run: |
+          set -euo pipefail
+          node playground/Lumino/build260/smoke_260.cjs out engine-source | tee smoke-compatibility.log
+      - name: Frozen candidate tests — all three VM modes
+        run: |
+          set -euo pipefail
+          node playground/Lumino/build261-preview/smoke_261.cjs out engine-source cases | tee smoke-261.log
+      - name: Assemble isolated local Playground
+        run: |
+          set -euo pipefail
+          cp playground/Lumino/build261-preview/{index.html,preview-worker.js,README.md} out/
+          cp smoke-compatibility.log smoke-261.log out/
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path("out")
+          m={"candidate":"2.6.1 experimental","source":"394b6dc45960e02b3619a8e40fe33690dfcf289e","vmModes":["Generic","Typed","Optimized"],"sha256":{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (p/"lumino.js",p/"lumino.wasm")}}
+          (p/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
+          PY
+      - name: Browser end-to-end checks
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.55.0
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$CHROME_BIN" ]; then
+            "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install chromium
+            unset CHROME_BIN
+          fi
+          python3 -m http.server 8765 --directory out >"$RUNNER_TEMP/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 50); do
+            if curl -fsS http://127.0.0.1:8765/index.html >/dev/null; then break; fi
+            sleep 0.1
+          done
+          node playground/Lumino/build261-preview/browser_smoke.cjs http://127.0.0.1:8765 | tee out/browser-smoke.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lumino-2.6.1-experimental-Playground-WASM
+          path: out/
+          if-no-files-found: error
+      - name: Summary
+        if: always()
+        run: |
+          echo 'Experimental WASM only. No official website or stable release changes.' >> "$GITHUB_STEP_SUMMARY"
+          if test -f smoke-261.log; then
+            tail -15 smoke-261.log >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if test -f out/browser-smoke.log; then
+            cat out/browser-smoke.log >> "$GITHUB_STEP_SUMMARY"
+          fi
