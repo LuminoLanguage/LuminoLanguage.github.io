@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumino 2.6.1 expérimental · Playground WASM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10131d;color:#eef3fc;font:16px system-ui,sans-serif}
+main{max-width:1000px;padding:24px;margin:auto}h1{font-size:clamp(22px,4vw,36px);margin:0 0 12px}.muted{color:#a6bad1}.tag{display:inline-block;background:#233954;color:#a6d8ff;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:12px}
+a{color:#9edbff}label{display:block;font-weight:600;margin:12px 0 5px}textarea,select,button,pre{font:15px ui-monospace,monospace;font-variant-ligatures:none}
+textarea,select,pre{background:#171f2d;color:#ecf2fa;border:1px solid #405375;padding:12px;border-radius:8px;width:100%}textarea#source{min-height:290px;resize:vertical}textarea#input{min-height:64px;resize:vertical}button{background:#4b88e7;color:#fff;border:0;border-radius:6px;padding:10px 18px;font-weight:bold;cursor:pointer}button.secondary{background:#283c56}button:disabled{opacity:.5;cursor:default}
+pre{min-height:120px;white-space:pre-wrap;overflow-wrap:anywhere}#buttons{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+small{font-size:12px;color:#a6bad1}.files{display:flex;gap:16px;flex-wrap:wrap}
+</style></head>
+<body><main><span class="tag">VERSION DE TEST • WebAssembly</span><h1>Lumino 2.6.1 expérimental</h1>
+<p class="muted">Exécute le moteur figé du candidat 2.6.1 dans ton navigateur, sans installer le runtime. Les modules desktop (multitasks, DLL, serveur HTTP, OS.system) ne sont pas disponibles ici. <a href="https://luminolanguage.github.io/playground/">Playground officiel 2.6.0</a></p>
+<label for="mode">Moteur</label><select id="mode"><option value="2">Optimized VM</option><option value="1">Typed VM</option><option value="0">Generic VM</option></select>
+<label for="source">Code Lumino · .lmno</label><textarea id="source" spellcheck="false">from #Console# use {println("Hello World!")}</textarea>
+<label for="input">Entrées console (une valeur par ligne)</label><textarea id="input" spellcheck="false"></textarea>
+<div id="buttons"><button id="run">▶ Exécuter</button><button class="secondary" id="check">Vérifier la syntaxe</button><button class="secondary" id="stop" disabled>Arrêter</button><span id="status" role="status">Prêt.</span></div>
+<label for="output">Sortie</label><pre id="output" aria-live="polite"></pre>
+<div id="files" class="files"></div>
+<small>Source moteur : <a href="https://github.com/JJCookieLabs-Group/LuminoLanguage/commit/394b6dc45960e02b3619a8e40fe33690dfcf289e">394b6dc</a> (version CLI interne encore 2.6.0).</small>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);let worker=null,urls=[];
+function reset(){if(worker){worker.terminate();worker=null;}$("run").disabled=false;$("check").disabled=false;$("stop").disabled=true;}
+function launch(check){reset();urls.forEach(URL.revokeObjectURL);urls=[];$("files").replaceChildren();$("output").textContent="";$("run").disabled=true;$("check").disabled=true;$("stop").disabled=false;$("status").textContent="Exécution…";worker=new Worker("preview-worker.js");
+worker.onmessage=({data})=>{
+ $("output").textContent=data.out+(data.err?(data.out?"\n":"")+data.err:"");
+ $("status").textContent="Code de sortie : "+data.code;
+ for(const f of data.files){const a=document.createElement("a");a.textContent="Télécharger "+f.name;a.download=f.name;a.href=URL.createObjectURL(new Blob([Uint8Array.from(f.data)]));urls.push(a.href);$("files").appendChild(a);}
+ reset();
+};
+worker.onerror=e=>{$("output").textContent=e.message;$("status").textContent="Erreur du moteur";reset();};
+worker.postMessage({source:$("source").value,input:$("input").value,mode:Number($("mode").value),check});}
+$("run").onclick=()=>launch(false);$("check").onclick=()=>launch(true);
+$("stop").onclick=()=>{reset();$("status").textContent="Arrêté."};
+</script></body></html>
