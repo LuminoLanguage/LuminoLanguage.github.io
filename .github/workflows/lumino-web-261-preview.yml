@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -29,8 +29,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C engine-source rev-parse HEAD)" = "394b6dc45960e02b3619a8e40fe33690dfcf289e"
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libboost-dev
+          if ! test -f /usr/include/boost/multiprecision/cpp_int.hpp; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libboost-dev
+          fi
           mkdir -p "$RUNNER_TEMP/boost-headers" out
           cp -a /usr/include/boost "$RUNNER_TEMP/boost-headers/"
           python3 playground/Lumino/build260/prepare_260.py engine-source
@@ -38,13 +40,13 @@ jobs:
       - name: Compile experimental C++ engine into WebAssembly
         run: |
           set -euo pipefail
-          em++ -std=c++23 -O2 -fexceptions --no-entry \
+          em++ -std=c++23 -O2 -fwasm-exceptions --no-entry \
             -Iengine-source -I"$RUNNER_TEMP/boost-headers" \
             playground/Lumino/build261-preview/web_main_261.cpp -o out/lumino.js \
             -sMODULARIZE=1 -sEXPORT_NAME=createLumino -sENVIRONMENT=web,worker,node \
             -sEXPORTED_FUNCTIONS=_lumino_web_run,_lumino_web_run_mode -sEXPORTED_RUNTIME_METHODS=FS \
             -sFORCE_FILESYSTEM=1 -sEXIT_RUNTIME=0 -sALLOW_MEMORY_GROWTH=1 \
-            -sINITIAL_MEMORY=33554432 -sMAXIMUM_MEMORY=134217728 -sSTACK_SIZE=4194304
+            -sINITIAL_MEMORY=33554432 -sMAXIMUM_MEMORY=134217728 -sSTACK_SIZE=8388608
       - name: Existing browser compatibility and regression suite
         run: |
           set -euo pipefail
