@@ -1,0 +1,45 @@
+name: Store verified 2.6.1 WASM preview on isolated branch
+on:
+  push:
+    branches: [wasm-2.6.1-preview]
+    paths: ['.github/workflows/store-verified-preview.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  store:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: wasm-2.6.1-preview
+      - uses: actions/download-artifact@v4
+        with:
+          name: Lumino-2.6.1-experimental-Playground-WASM
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 51918653709
+          path: staging
+      - name: Verify finished tests and copy preview assets only
+        run: |
+          set -euo pipefail
+          grep -q '^WASM_261_ALL_OK 45 runs, three VM modes' staging/smoke-261.log
+          grep -q '^WASM_261_BROWSER_OK' staging/browser-smoke.log
+          grep -q '^WASM_260_OK' staging/smoke-compatibility.log
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path("staging")
+          m=json.loads((p/"manifest.json").read_text())
+          assert m["source"]=="394b6dc45960e02b3619a8e40fe33690dfcf289e"
+          for name in ("lumino.js","lumino.wasm"):
+            assert hashlib.sha256((p/name).read_bytes()).hexdigest()==m["sha256"][name]
+          PY
+          target="playground/preview-2.6.1"
+          mkdir -p "$target"
+          cp staging/{index.html,preview-worker.js,lumino.js,lumino.wasm,README.md,manifest.json,smoke-compatibility.log,smoke-261.log,browser-smoke.log} "$target/"
+          git add -- "$target"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Store validated experimental 2.6.1 WASM preview (run 51918653709)"
+          git push origin HEAD:refs/heads/wasm-2.6.1-preview
