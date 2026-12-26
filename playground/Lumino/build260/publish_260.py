@@ -4,7 +4,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 manifest=json.loads((root/"Lumino/wasm/manifest-260.json").read_text())
 assert manifest["engine"]=="2.6.0"
-assert manifest["source"]=="79d3efa0b36640713742a342edd226bd335d3970"
+assert manifest["source"]=="4ce2ae2d85d2f0aad913c1f5a07ad9e060a15b78"
 assert re.fullmatch(r"build-\d+",manifest["build"])
 for name,key in [("lumino.js","jsSha256"),("lumino.wasm","wasmSha256")]:
     p=root/"Lumino/wasm"/manifest["build"]/name
@@ -37,7 +37,7 @@ p=root/"index.html";s=p.read_text()
 if 'value="v260"' not in s:
     s=replace_once(s,'<option value="native" selected>','<option value="v260">2.6.0 · C++ / WASM</option><option value="native" selected>')
     s=s.replace('Discover Lumino 2.5.0.</em>','Discover Lumino 2.6.0.</em>')
-    s=s.replace('Discover Lumino 2.5.0: HPE call kernels, dense integer dictionaries, QMA and grouped module imports.','Try Lumino 2.6.0 with Console, ordinary functions and compact storage. Lumino 2.5.0 remains the default browser engine.')
+    s=s.replace('Discover Lumino 2.5.0: HPE call kernels, dense integer dictionaries, QMA and grouped module imports.','Try Lumino 2.6.0 with Console, ordinary functions and compact storage. Lumino 2.6.0 is the default for new visitors; older engines remain available.')
     s=s.replace('Use <code>addm //lumlan//</code> and <code>lumlan.init()</code> for console output.','Use <code>addm //Console//</code> and <code>Console.init()</code> in 2.6.0, or <code>lumlan</code> in older versions.')
     s=s.replace('Lumino 2.5.0, 2.4.56','Lumino 2.6.0, 2.5.0, 2.4.56')
     s=s.replace('shell commands and HTTP servers require a local installation.','shell commands, multitasks, debugging and HTTP servers require a local installation.')
@@ -45,5 +45,5 @@ if 'value="v260"' not in s:
 s=re.sub(r'playground\.js\?v=[^"]+', 'playground.js?v=260-'+manifest["build"],s,count=1)
 p.write_text(s)
 p=root/"Lumino/README.md";s=p.read_text()
-note="Lumino 2.6.0 is a separately selectable validated WASM build (strict Console syntax); 2.5.0 remains default. Multitasks, native debugger, host metrics, native packages, shell commands and servers require desktop. Browser file system is virtual."
+note="Lumino 2.6.0 is a separately selectable validated WASM build (strict Console syntax); 2.6.0 is the default for new visitors; older engines remain selectable. Multitasks, native debugger, host metrics, native packages, shell commands and servers require desktop. Browser file system is virtual."
 if note not in s:p.write_text(s+"\n"+note+"\n")

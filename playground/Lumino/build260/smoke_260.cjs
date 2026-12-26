@@ -45,6 +45,27 @@ Console.println("OK")`,"你好\n");
  assert.equal(w.code,0,JSON.stringify(w));assert.match(w.html,/Hello World!/);
  assert.notEqual((await run("var broken:(", "",true)).code,0);
  const c=await run('addm //Console//\nConsole.init()', "",true);assert.equal(c.code,0);assert.match(c.out,/Syntax OK/);
+ const contract=await run(`addm //Console, math//
+#[Console, math]#.init()
+list nums=[3,1,2]
+var d:(dct)={"a":1}
+var rejected:(int)=0
+try:{nums.insert(1)}except(ArgumentError):{rejected++}
+try:{nums.sort(1)}except(ArgumentError):{rejected++}
+try:{d.clear(1)}except(ArgumentError):{rejected++}
+try:{math.sqrt(4,999)}except(ArgumentError):{rejected++}
+try:{math.ldexp(1.0,4294967296)}except(OverflowError):{rejected++}
+assert(rejected==5 AND nums==[3,1,2] AND d=={"a":1})
+assert(math.fsum([1e100,1,-1e100])==1.0)
+assert(math.fsum([5e-324,5e-324])==1e-323)
+assert(math.isinf(math.ulp(math.inf)))
+assert(math.ulp(1.7976931348623157e308)==1.99584030953472e292)
+assert(math.ldexp(1.0,3)==8.0)
+Console.println("WASM_RUNTIME_CONTRACT_OK")`);
+ assert.equal(contract.code,0,JSON.stringify(contract));assert.match(contract.out,/WASM_RUNTIME_CONTRACT_OK/);
+ const diagnostic=await run("var n:(int)=7\n n=1/%0\n");
+ assert.notEqual(diagnostic.code,0,JSON.stringify(diagnostic));assert.match(diagnostic.err,/ZeroDivisionError:/);assert.match(diagnostic.err,/at line 2/);
+ console.log("WASM_RUNTIME_CONTRACT_OK: math, arity, unchanged invalid-operation state, diagnostics");
  const engine=path.resolve(process.argv[3]||"engine-source");
  const regression=await run(fs.readFileSync(path.join(engine,"tests/native/lvm_local.lmno"),"utf8"));
  assert.equal(regression.code,0,JSON.stringify(regression));assert.match(regression.out,/LOCAL_REGRESSION_OK/);

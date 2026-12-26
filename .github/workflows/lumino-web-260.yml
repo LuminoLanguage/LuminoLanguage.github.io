@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: JJCookieLabs-Group/LuminoLanguage
-          ref: 79d3efa0b36640713742a342edd226bd335d3970
+          ref: 4ce2ae2d85d2f0aad913c1f5a07ad9e060a15b78
           path: engine-source
           persist-credentials: false
       - uses: mymindstorm/setup-emsdk@v14
@@ -77,7 +77,7 @@ jobs:
           cp staging/lumino.js staging/lumino.wasm "$target/"
           js_hash=$(sha256sum "$target/lumino.js" | cut -d' ' -f1)
           wasm_hash=$(sha256sum "$target/lumino.wasm" | cut -d' ' -f1)
-          printf '{"engine":"2.6.0","build":"%s","source":"79d3efa0b36640713742a342edd226bd335d3970","jsSha256":"%s","wasmSha256":"%s","features":["strict-console","ordinary-functions","string-conversions","virtual-files","static-website","compact-lvs","direct-from-use","local-register-lvm"]}\n' "$build" "$js_hash" "$wasm_hash" > playground/Lumino/wasm/manifest-260.json
+          printf '{"engine":"2.6.0","build":"%s","source":"4ce2ae2d85d2f0aad913c1f5a07ad9e060a15b78","jsSha256":"%s","wasmSha256":"%s","features":["strict-console","ordinary-functions","string-conversions","virtual-files","static-website","compact-lvs","direct-from-use","local-register-lvm","runtime-contracts","runtime-diagnostics","exact-fsum"]}\n' "$build" "$js_hash" "$wasm_hash" > playground/Lumino/wasm/manifest-260.json
           python3 playground/Lumino/build260/publish_260.py
           node --check playground/Lumino/static/playground.js
           git config user.name 'github-actions[bot]'
