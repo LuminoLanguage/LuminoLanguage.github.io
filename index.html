@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="Lumino 2.6.0 is a modern typed programming language with a native C++23 engine, optimized LVM, WebAssembly Playground, VS Code debugger and LPM.">
+          content="Lumino 2.6.0 is a modern typed programming language with a native C++23 engine, optimized LVM, WebAssembly Playground, VS Code debugger and LPM. Explore the experimental Lumino 2.6.1 development update.">
 
     <meta name="theme-color" content="#f6ffd8">
 
@@ -351,6 +351,99 @@
             font-size: 25px;
         }
 
+        /* Development preview */
+        section.preview {
+            padding-top: 40px;
+        }
+        .preview-panel {
+            padding: clamp(20px,4vw,48px);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            background: linear-gradient(135deg,#e1efb7,var(--surface));
+        }
+        .preview-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            color: var(--secondary);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .preview-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            font-size: 12px;
+            line-height: 1.4;
+            letter-spacing: 1px;
+            font-weight: bold;
+            color: var(--primary);
+            border: 1px solid #94b46b;
+            background: var(--background);
+            border-radius: 25px;
+        }
+        .preview-panel .section-title {
+            text-align: left;
+            margin-bottom: 12px;
+        }
+        .preview-intro {
+            max-width: 760px;
+            color: var(--secondary);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+        .preview-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(min(100%,205px),1fr));
+            gap: 14px;
+            margin: 28px 0 24px;
+        }
+        .metric {
+            padding: 22px;
+            border: 1px solid var(--border);
+            background: rgba(246,255,216,.7);
+            border-radius: 12px;
+        }
+        .metric strong {
+            display: block;
+            color: var(--primary);
+            font-family: "Techno",sans-serif;
+            font-size: clamp(24px,4vw,30px);
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+        .metric span, .preview-panel li {
+            color: var(--secondary);
+            font-size: 14px;
+            line-height: 1.65;
+        }
+        .preview-panel ul {
+            display: grid;
+            gap: 8px;
+            padding-left: 20px;
+            margin-top: 12px;
+        }
+        .preview-panel .footnote {
+            margin-top: 18px;
+            color: var(--secondary);
+            font-size: 13px;
+            line-height: 1.65;
+        }
+        .preview-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+        .preview-links .button {
+            padding: 12px 18px;
+            text-align: center;
+        }
+        section[id] {
+            scroll-margin-top: 120px;
+        }
+
         /* Download */
 
         .download {
@@ -439,6 +532,8 @@
                 justify-content: center;
             }
 
+            section[id] { scroll-margin-top: 190px; }
+            .preview-links .button { width: 100%; }
             .hero {
                 padding-top: 70px;
             }
@@ -484,6 +579,7 @@
                 <a href="#features">Features</a>
                 <a href="#architecture">Engine</a>
                 <a href="#performance">Performance</a>
+                <a href="#changelog">What’s new</a>
                 <a href="https://github.com/JJCookieLabs-Group/LuminoLanguage/blob/vsix/SYNTAX_260.md">
                     Documentation
                 </a>
@@ -502,7 +598,7 @@
         <section class="hero">
 
             <span class="version">
-                VERSION 2.6.0
+                STABLE · 2.6.0
             </span>
 
             <h1 class="title">Lumino</h1>
@@ -532,6 +628,9 @@
 
             </div>
 
+            <p style="font-size:14px;color:var(--secondary);margin-top:24px">
+                <a href="#changelog" style="text-decoration:underline;font-weight:bold">Explore the 2.6.1 development preview &rarr;</a>
+            </p>
         </section>
 
         <div class="editor">
@@ -722,11 +821,41 @@ main()</code></pre>
             <p class="section-description" style="margin-top:24px;margin-bottom:0"><a style="text-decoration:underline" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/actions/runs/51848829999">Reproduce from the GitHub Actions results &rarr;</a> · <a style="text-decoration:underline" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/blob/vsix/tests/benchmarks/duel260.lmno">Benchmark source</a></p>
         </section>
 
+        <section class="content preview" id="changelog" aria-labelledby="preview-title">
+            <div class="preview-panel">
+                <div class="preview-meta">
+                    <span class="preview-tag">DEVELOPMENT PREVIEW · 2.6.1</span>
+                    <time datetime="2026-12-26">26 December 2026</time>
+                </div>
+                <h2 class="section-title" id="preview-title">Faster, with a broader foundation.</h2>
+                <p class="preview-intro">The frozen 2.6.1 test candidate focuses on accelerating both Generic and Optimized LVM execution while protecting correctness. Lumino 2.6.0 remains the stable release and the default browser runtime.</p>
+                <div class="preview-metrics" aria-label="Local Linux benchmark results">
+                    <div class="metric"><strong>689.28 ms</strong><span>Generic VM · six-exercise duel</span></div>
+                    <div class="metric"><strong>113.73 ms</strong><span>Optimized VM · same workload</span></div>
+                    <div class="metric"><strong>281 / 281</strong><span>Complex and stress executions passed locally</span></div>
+                </div>
+                <h3>Development changelog</h3>
+                <ul>
+                    <li>Faster Generic VM scalar operations, calls and collection loops.</li>
+                    <li>Guarded method and loop optimizations with compatible fallback behavior.</li>
+                    <li>Native Unicode scanning, local rank selection and expanded differential tests.</li>
+                    <li>Windows and Linux CI validation is tracking the exact frozen revision; the WebAssembly preview is being built separately.</li>
+                </ul>
+                <p class="footnote">Timings are local Linux medians of five paired trials on the same six programs. Some individual workloads still regress; these results are not a guarantee of speed on every program. The frozen engine revision is <code>394b6dc</code>.</p>
+                <div class="preview-links">
+                    <a class="button button-primary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/blob/394b6dc45960e02b3619a8e40fe33690dfcf289e/GENERIC-261-PHASE7.md">Read test report (FR)</a>
+                    <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/commit/394b6dc45960e02b3619a8e40fe33690dfcf289e">Frozen source</a>
+                    <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/actions/runs/51917199601">Windows / Linux checks</a>
+                    <a class="button button-secondary" href="./playground/">Try stable Playground</a>
+                </div>
+            </div>
+        </section>
+
         <section class="download" id="download">
 
             <h2>Start building.</h2>
 
-            <p>Install Lumino 2.6.0 and LPM 0.3 on Windows x64.<br>
+            <p>Install the stable Lumino 2.6.0 and LPM 0.3 on Windows x64.<br>
                 No compiler, administrator rights or VS Code extension are required. Existing external packages are preserved when updating the default installation.</p>
 
             <div class="buttons">
@@ -770,6 +899,7 @@ main()</code></pre>
             <a href="./playground/">
                 Playground
             </a>
+            <a href="#changelog">What’s new</a>
         </div>
 
     </footer>
