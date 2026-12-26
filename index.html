@@ -418,6 +418,26 @@
             font-size: 14px;
             line-height: 1.65;
         }
+        .ci-results {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr));
+            gap: 12px;
+        }
+        .ci-card {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(246,255,216,.45);
+            color: var(--secondary);
+            font-size: 14px;
+            line-height: 1.65;
+        }
+        .ci-card strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
         .preview-panel ul {
             display: grid;
             gap: 8px;
@@ -839,9 +859,13 @@ main()</code></pre>
                     <li>Faster Generic VM scalar operations, calls and collection loops.</li>
                     <li>Guarded method and loop optimizations with compatible fallback behavior.</li>
                     <li>Native Unicode scanning, local rank selection and expanded differential tests.</li>
-                    <li>The Windows/Linux VM comparison and LPM version-routing checks passed on the frozen revision. The separate native Windows workflow did not pass; the WebAssembly preview is under validation.</li>
+                    <li>The Windows/Linux VM comparison passed 190 CTest cases and 281 complex/stress executions on each OS. LPM version routing passed. The separate native Windows workflow failed two legacy register-backend assertions (register_linear and any_recurrence counters); the WebAssembly preview is under validation.</li>
                 </ul>
-                <p class="footnote">Timings are local Linux medians of five paired trials on the same six programs. Some individual workloads still regress; these results are not a guarantee of speed on every program. The frozen engine revision is <code>394b6dc</code>.</p>
+                <div class="ci-results" aria-label="GitHub Actions benchmark results">
+                    <div class="ci-card"><strong>Windows x64 · CI</strong>Generic VM: 939.52 ms<br>Optimized VM: 91.21 ms</div>
+                    <div class="ci-card"><strong>Linux x64 · CI</strong>Generic VM: 406.67 ms<br>Optimized VM: 64.44 ms</div>
+                </div>
+                <p class="footnote">CI medians are from the same duel on separate GitHub-hosted runners and are not directly comparable to local timings. The metric cards above are local Linux medians of five paired trials on the same six programs. Some individual workloads still regress; these results are not a guarantee of speed on every program. The frozen engine revision is <code>394b6dc</code>.</p>
                 <div class="preview-links">
                     <a class="button button-primary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/blob/394b6dc45960e02b3619a8e40fe33690dfcf289e/GENERIC-261-PHASE7.md">Read test report (FR)</a>
                     <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/commit/394b6dc45960e02b3619a8e40fe33690dfcf289e">Frozen source</a>
