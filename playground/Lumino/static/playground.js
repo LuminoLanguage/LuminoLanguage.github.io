@@ -53,7 +53,7 @@ function refresh(save=true){
  const n=s.split("\n").length;
  numbers.textContent=Array.from({length:n},(_,i)=>i+1).join("\n");
  $("count").textContent=n+(n===1?" line":" lines");
- if(save)$("dirty").textContent=set(currentEngine==="v260"?DRAFT+"-260":currentEngine==="v100"?DRAFT+"-100":DRAFT,s)?"Saved locally":"Not saved";
+ if(save)$("dirty").textContent=set(is26(currentEngine)?DRAFT+"-260":currentEngine==="v100"?DRAFT+"-100":DRAFT,s)?"Saved locally":"Not saved";
  cursor();syncScroll();
 }
 function replaceSource(s){code.value=s.slice(0,MAX);refresh();code.focus();}
@@ -90,23 +90,24 @@ $("theme").onclick=()=>{const t=document.documentElement.dataset.theme==="light"
 $("clear").onclick=()=>{output.textContent="";};
 let worker=null,timer=null,runId=0,browserBuild=null,currentEngine="native",generatedHTML="";
 const engine=$("engine"),rawRoot="https://raw.githubusercontent.com/LuminoLanguage/LuminoLanguage.github.io/main/playground/Lumino/wasm/";
-const builds={v260:{"engine":"2.6.0","build":"build-51898386960","source":"4ce2ae2d85d2f0aad913c1f5a07ad9e060a15b78","jsSha256":"48246c636041b2af714c597630676c248ac0a768145dd4d24fe142176031c628","wasmSha256":"16eb6dd3e316576a496b8c505f60d059b25161cd823cf0b6244266960ed148f3","features":["strict-console","ordinary-functions","string-conversions","virtual-files","static-website","compact-lvs","direct-from-use","local-register-lvm","runtime-contracts","runtime-diagnostics","exact-fsum"]},native:{"engine":"2.5.0","build":"build-49890638217","source":"880e42a433f69b92684608250d1cbb148c1b4d8a","jsSha256":"f2381fdbd7e55a5195128d5ebca5e766914193ffb1b2ff85f4f5716eb234f315","wasmSha256":"f40aaea1a61acdf21847c54116cc3226169db978e768a8d64eba873c7027c199","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters","optimized-lvm","compact-lvs","lce","hpe","clvs-adt","qma","grouped-modules"]},v2456:{"engine":"2.4.56","build":"build-49889914466","source":"82672f4e4688ee041e604c45c2f466185a5ed8bf","jsSha256":"0d7242dbcfe73c01881b15eee8bfa56fc1e93c811cb9611ed26fa90729f9f2b9","wasmSha256":"0c0bc73353e85576c2ce4d6fbff930f9bea5ca98573680e892d01d397421fc11","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters","optimized-lvm","compact-lvs","lce"]},v2453:{"engine":"2.4.53","build":"build-48416398813","source":"0b442e5924757b10bdd1e7078562b19ac751bb6d","jsSha256":"0155e3565ad876f809a723af36747124c67bd03c129b1ed91323bedb63fd1179","wasmSha256":"0efdc7e6edd70aa85b8179f12f061d286be13de21639a140ab2f8a34b8a00d1c","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters"]},v2451:{"engine":"2.4.51","build":"build-48297475474","source":"a3cc984ebd644e4bb050ae452da9b327f9f65b9b","jsSha256":"0155e3565ad876f809a723af36747124c67bd03c129b1ed91323bedb63fd1179","wasmSha256":"ba3ef3d5bdfe2d7e36fa0e7e28cd8a25ba520ef7a987c10cd7a7fea5f36a6ad6","features":["string-conversions"]},dev3:{"engine":"2.3-dev3","build":"build-47693716105","source":"aa3543f862c146c80c54c52c6463d151fcc5ef43","jsSha256":"6323628ad89ffb0a9e086e5f63eec125fcd91d69245a810c19b0dcb36bf5b86b","wasmSha256":"202ed2a42ade910499c9951c01b9f1b41955ff8615de5132db859f4ac5818c19","features":["string-conversions"]}};
+const builds={v262:{"engine":"2.6.2","build":"build-52016486602","source":"47118314186a1e834231ef9570a711b81d159a26","jsSha256":"bb58a39b9d9bd4ddc38c9510623044b657dac1bdd0acb3e65af98631391419d9","wasmSha256":"79cbcc18609a5c64f3b674f77d8647b022bada77918c8f1b324e851161c417f0","features":["strict-console","ordinary-functions","string-conversions","virtual-files","static-website","compact-lvs","direct-from-use","local-register-lvm","runtime-contracts","runtime-diagnostics","exact-fsum","compact-bytes","systcm-buffers","typed-vm"]},v260:{"engine":"2.6.0","build":"build-51898386960","source":"4ce2ae2d85d2f0aad913c1f5a07ad9e060a15b78","jsSha256":"48246c636041b2af714c597630676c248ac0a768145dd4d24fe142176031c628","wasmSha256":"16eb6dd3e316576a496b8c505f60d059b25161cd823cf0b6244266960ed148f3","features":["strict-console","ordinary-functions","string-conversions","virtual-files","static-website","compact-lvs","direct-from-use","local-register-lvm","runtime-contracts","runtime-diagnostics","exact-fsum"]},native:{"engine":"2.5.0","build":"build-49890638217","source":"880e42a433f69b92684608250d1cbb148c1b4d8a","jsSha256":"f2381fdbd7e55a5195128d5ebca5e766914193ffb1b2ff85f4f5716eb234f315","wasmSha256":"f40aaea1a61acdf21847c54116cc3226169db978e768a8d64eba873c7027c199","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters","optimized-lvm","compact-lvs","lce","hpe","clvs-adt","qma","grouped-modules"]},v2456:{"engine":"2.4.56","build":"build-49889914466","source":"82672f4e4688ee041e604c45c2f466185a5ed8bf","jsSha256":"0d7242dbcfe73c01881b15eee8bfa56fc1e93c811cb9611ed26fa90729f9f2b9","wasmSha256":"0c0bc73353e85576c2ce4d6fbff930f9bea5ca98573680e892d01d397421fc11","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters","optimized-lvm","compact-lvs","lce"]},v2453:{"engine":"2.4.53","build":"build-48416398813","source":"0b442e5924757b10bdd1e7078562b19ac751bb6d","jsSha256":"0155e3565ad876f809a723af36747124c67bd03c129b1ed91323bedb63fd1179","wasmSha256":"0efdc7e6edd70aa85b8179f12f061d286be13de21639a140ab2f8a34b8a00d1c","features":["string-conversions","encode","explicit-control","typed-collections","default-parameters"]},v2451:{"engine":"2.4.51","build":"build-48297475474","source":"a3cc984ebd644e4bb050ae452da9b327f9f65b9b","jsSha256":"0155e3565ad876f809a723af36747124c67bd03c129b1ed91323bedb63fd1179","wasmSha256":"ba3ef3d5bdfe2d7e36fa0e7e28cd8a25ba520ef7a987c10cd7a7fea5f36a6ad6","features":["string-conversions"]},dev3:{"engine":"2.3-dev3","build":"build-47693716105","source":"aa3543f862c146c80c54c52c6463d151fcc5ef43","jsSha256":"6323628ad89ffb0a9e086e5f63eec125fcd91d69245a810c19b0dcb36bf5b86b","wasmSha256":"202ed2a42ade910499c9951c01b9f1b41955ff8615de5132db859f4ac5818c19","features":["string-conversions"]}};
+function is26(value){return value==="v260"||value==="v262";}
 function selectEngine(value,remember=false){
- if(!["v260","native","v2456","v2453","v2451","dev3","legacy","v100"].includes(value))value="v260";
+ if(!["v262","v260","native","v2456","v2453","v2451","dev3","legacy","v100"].includes(value))value="v262";
  const previous=currentEngine;
  currentEngine=value;engine.value=value;
- if((previous==="v100")!==(value==="v100")||(previous==="v260")!==(value==="v260")){
-   code.value=get(value==="v260"?DRAFT+"-260":value==="v100"?DRAFT+"-100":DRAFT)??(value==="v260"?examples260.hello:value==="v100"?examples100.hello:modernExamples.hello);refresh(false);$("dirty").textContent="Local draft";
+ if((previous==="v100")!==(value==="v100")||(is26(previous))!==(is26(value))){
+   code.value=get(is26(value)?DRAFT+"-260":value==="v100"?DRAFT+"-100":DRAFT)??(is26(value)?examples260.hello:value==="v100"?examples100.hello:modernExamples.hello);refresh(false);$("dirty").textContent="Local draft";
  }
  $("filename").textContent=value==="v100"?"main.lum":"main.lmno";
  $("download").textContent=value==="v100"?"Save .lum":"Save .lmno";
  $("check").title=value==="v100"?"Lumino 1.0 has no standalone syntax checker":"";
- $("stdin-note").textContent=value==="v100"?"For mc.cscann(). Enter space-separated values per line.":"For Console.scan/question in 2.6.0; lumlan.cscan in older versions. Each run uses a fresh virtual filesystem.";
+ $("stdin-note").textContent=value==="v100"?"For mc.cscann(). Enter space-separated values per line.":"For Console.scan/question in 2.6.x; lumlan.cscan in older versions. Each run uses a fresh virtual filesystem.";
  browserBuild=builds[value]||null;
- examples=value==="v260"?examples260:value==="v100"?examples100:(value==="native"||value==="v2456"||value==="v2453")?modernExamples:value==="v2451"?currentExamples:value==="dev3"?nativeExamples:legacyExamples;
+ examples=is26(value)?examples260:value==="v100"?examples100:(value==="native"||value==="v2456"||value==="v2453")?modernExamples:value==="v2451"?currentExamples:value==="dev3"?nativeExamples:legacyExamples;
  for(const option of $("examples").querySelectorAll("[data-native]")){option.hidden=value==="legacy"||value==="v100";option.disabled=option.hidden;}
- for(const option of $("examples").querySelectorAll("[data-current]")){option.hidden=value!=="v260"&&value!=="native"&&value!=="v2456"&&value!=="v2453"&&value!=="v2451";option.disabled=option.hidden;}
- for(const option of $("examples").querySelectorAll("[data-2453]")){option.hidden=value!=="v260"&&value!=="native"&&value!=="v2456"&&value!=="v2453";option.disabled=option.hidden;}
+ for(const option of $("examples").querySelectorAll("[data-current]")){option.hidden=!is26(value)&&value!=="native"&&value!=="v2456"&&value!=="v2453"&&value!=="v2451";option.disabled=option.hidden;}
+ for(const option of $("examples").querySelectorAll("[data-2453]")){option.hidden=!is26(value)&&value!=="native"&&value!=="v2456"&&value!=="v2453";option.disabled=option.hidden;}
  for(const option of $("examples").querySelectorAll("[data-after100]")){option.hidden=value==="v100";option.disabled=option.hidden;}
  for(const option of $("examples").querySelectorAll("[data-only100]")){option.hidden=value!=="v100";option.disabled=option.hidden;}
  $("run").disabled=false;$("check").disabled=value==="v100";
@@ -131,7 +132,7 @@ $("save-html").onclick=()=>{
  const url=URL.createObjectURL(new Blob([generatedHTML],{type:"text/html;charset=utf-8"}));
  const a=document.createElement("a");a.href=url;a.download="index.html";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
-selectEngine(get(ENGINE)||"v260");
+selectEngine(get(ENGINE)||"v262");
 function append(s){output.append(document.createTextNode(s));output.scrollTop=output.scrollHeight;}
 function finish(text,kind=""){
  clearTimeout(timer);timer=null;if(worker)worker.terminate();worker=null;runId++;

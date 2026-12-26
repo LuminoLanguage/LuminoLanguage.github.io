@@ -19,7 +19,7 @@ The website currently offers **Lumino 2.6.2 Stable** as its desktop runtime.
 | [Release and checksums](https://github.com/JJCookieLabs-Group/LuminoLanguage/releases/tag/v2.6.2) | Stable release, downloads and SHA-256 manifests. |
 | [Website source (ZIP)](https://github.com/LuminoLanguage/LuminoLanguage.github.io/archive/refs/heads/main.zip) | Source files for the official website. |
 
-The browser playground runs without a local installation; its default runtime remains 2.6.0. The [2.6.1 WebAssembly preview](https://luminolanguage.github.io/playground/preview-2.6.1/) is experimental and separate from the stable runtime.
+The browser playground runs without a local installation; its default runtime is 2.6.2; 2.6.0 remains selectable. The [2.6.1 WebAssembly preview](https://luminolanguage.github.io/playground/preview-2.6.1/) is experimental and separate from the stable runtime.
 
 ## Get started
 
