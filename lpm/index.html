@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LPM — Lumino Package Manager | Commands and Modules</title><meta name="description" content="Learn LPM 0.3.0 commands for searching, installing, creating and verifying packages for the Lumino programming language."><link rel="canonical" href="https://luminolanguage.github.io/lpm/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumino Programming Language">
+<meta property="og:title" content="LPM — Lumino Package Manager | Commands and Modules">
+<meta property="og:description" content="Learn LPM 0.3.0 commands for searching, installing, creating and verifying packages for the Lumino programming language.">
+<meta property="og:url" content="https://luminolanguage.github.io/lpm/">
+<meta property="og:image" content="https://luminolanguage.github.io/playground/Lumino/static/logo.png">
+<meta name="twitter:card" content="summary"><link rel="icon" href="/playground/Lumino/static/logo.png"><link rel="stylesheet" href="/assets/docs.css"></head><body><header><nav aria-label="Main navigation"><a href="/" class="logo">Lumino</a><a href="/docs/">Documentation</a><a href="/tutorials/">Tutorials</a><a href="/playground/">Playground</a><a href="/download/">Download</a><a href="/benchmark/">Benchmarks</a><a href="/lpm/" aria-current="page">LPM</a><a href="/olcompile/">OLCompile</a></nav></header><main><h1>Lumino Package Manager (LPM)</h1><p>LPM is the package manager distributed with the Lumino desktop runtime. Version 0.3.0 supports version-aware module resolution and local <code>.lmpkg</code> packages.</p><h2>Find and manage packages</h2><pre><code>lpm --version
+lpm --runtime-version
+lpm search
+lpm list --int
+lpm list --ext
+lpm verify</code></pre><p>Use <code>lpm info NAME</code> and <code>lpm versions NAME</code> to inspect packages. Install a trusted package with <code>lpm install NAME</code> or request a specific version with <code>lpm install NAME@VERSION</code>. See the <a href="https://github.com/LuminoLanguage/LuminoPackageRegistry">public package registry</a> for available modules.</p><h2>Create a source package</h2><pre><code>lpm init myModule
+cd myModule
+lpm build</code></pre><p>Edit the generated <code>myModule.lmno</code> and <code>package.json</code> before building. A build creates a versioned <code>.lmpkg</code> and prints its SHA-256 checksum.</p><h2>Compatibility and safety</h2><p>Native packages require a matching platform and ABI. Native code is not sandboxed. Install only packages you trust; a checksum is not a publisher signature. LPM operates on the desktop, not inside the browser playground.</p><p><a href="https://github.com/JJCookieLabs-Group/LuminoLanguage/blob/v2.6.2/lpm.cpp">Current LPM command implementation</a> · <a href="https://github.com/JJCookieLabs-Group/LuminoLanguage/blob/v2.6.2/LPM.md">Historical package format documentation</a> · <a href="/download/">Install Lumino and LPM</a></p></main><footer>© 2026 JJCookieLabs · <a href="/">Official website</a> · <a href="https://github.com/JJCookieLabs-Group/LuminoLanguage">GitHub source</a> · <a href="/playground/">Playground</a></footer></body></html>

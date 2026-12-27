@@ -1,10 +1,22 @@
-# Lumino Language — Official website
+# Lumino Programming Language — Official website
 
 **A place to learn Lumino, download its tools and try the language in a browser.**
 
 Lumino is a module-oriented programming language with typed declarations, a native runtime, a package manager (LPM) and editor tooling. This repository contains the official website, its PowerShell installers and the WebAssembly playground.
 
 [**Visit Lumino**](https://luminolanguage.github.io/) · [**Open Playground**](https://luminolanguage.github.io/playground/) · [Language source](https://github.com/JJCookieLabs-Group/LuminoLanguage) · [Package registry](https://github.com/LuminoLanguage/LuminoPackageRegistry)
+
+## Website sections
+
+- [Documentation](https://luminolanguage.github.io/docs/)
+- [Tutorials](https://luminolanguage.github.io/tutorials/)
+- [Playground](https://luminolanguage.github.io/playground/)
+- [Download](https://luminolanguage.github.io/download/)
+- [Benchmarks](https://luminolanguage.github.io/benchmark/)
+- [LPM](https://luminolanguage.github.io/lpm/)
+- [OLCompile](https://luminolanguage.github.io/olcompile/)
+
+The public crawler configuration is at [robots.txt](https://luminolanguage.github.io/robots.txt), and the canonical pages are listed in [sitemap.xml](https://luminolanguage.github.io/sitemap.xml).
 
 ## Downloads
 
