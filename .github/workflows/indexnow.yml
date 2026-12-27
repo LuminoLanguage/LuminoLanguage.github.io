@@ -1,0 +1,39 @@
+name: Notify IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'docs/index.html'
+      - 'tutorials/index.html'
+      - 'playground/index.html'
+      - 'download/index.html'
+      - 'benchmark/index.html'
+      - 'lpm/index.html'
+      - 'olcompile/index.html'
+      - '80cd9fb53d84455386f7645b4fbf1c33.txt'
+      - '.github/workflows/indexnow.yml'
+      - '.github/scripts/indexnow.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow-main
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Wait for Pages and submit changed URLs
+        env:
+          INDEXNOW_HOST: "luminolanguage.github.io"
+          INDEXNOW_KEY: "80cd9fb53d84455386f7645b4fbf1c33"
+          INDEXNOW_PAGES: '{"index.html":"/","docs/index.html":"/docs/","tutorials/index.html":"/tutorials/","playground/index.html":"/playground/","download/index.html":"/download/","benchmark/index.html":"/benchmark/","lpm/index.html":"/lpm/","olcompile/index.html":"/olcompile/"}'
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: python3 .github/scripts/indexnow.py
