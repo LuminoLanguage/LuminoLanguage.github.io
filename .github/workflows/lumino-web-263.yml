@@ -1,0 +1,88 @@
+name: Lumino 2.6.3 browser engine (WebAssembly)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'playground/Lumino/build263/**'
+      - '.github/workflows/lumino-web-263.yml'
+permissions:
+  contents: read
+concurrency:
+  group: lumino-web-publish
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: JJCookieLabs-Group/LuminoLanguage
+          ref: 22d6a5132c2663b4809a392aed6ebb5e8d7a5c97
+          path: engine-source
+          persist-credentials: false
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '4.0.10'
+      - name: Prepare source and Boost headers
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libboost-dev
+          mkdir -p "$RUNNER_TEMP/boost-headers" out
+          cp -a /usr/include/boost "$RUNNER_TEMP/boost-headers/"
+          python3 playground/Lumino/build263/prepare_263.py engine-source
+      - name: Compile C++23 into WebAssembly
+        run: |
+          set -euo pipefail
+          em++ -std=c++23 -O2 -fexceptions --no-entry \
+            -Iengine-source -I"$RUNNER_TEMP/boost-headers" \
+            playground/Lumino/build/web_main.cpp -o out/lumino.js \
+            -sMODULARIZE=1 -sEXPORT_NAME=createLumino -sENVIRONMENT=web,worker,node \
+            -sEXPORTED_FUNCTIONS=_lumino_web_run -sEXPORTED_RUNTIME_METHODS=FS \
+            -sFORCE_FILESYSTEM=1 -sEXIT_RUNTIME=0 -sALLOW_MEMORY_GROWTH=1 \
+            -sINITIAL_MEMORY=33554432 -sMAXIMUM_MEMORY=134217728 -sSTACK_SIZE=4194304
+          node playground/Lumino/build263/smoke_263.cjs out engine-source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lumino-web-263
+          path: out/
+          if-no-files-found: error
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: lumino-web-263
+          path: staging
+      - name: Publish only a validated browser build
+        run: |
+          set -euo pipefail
+          build="build-${GITHUB_RUN_ID}"
+          target="playground/Lumino/wasm/$build"
+          test -s staging/lumino.js
+          test -s staging/lumino.wasm
+          mkdir -p "$target"
+          cp staging/lumino.js staging/lumino.wasm "$target/"
+          js_hash=$(sha256sum "$target/lumino.js" | cut -d' ' -f1)
+          wasm_hash=$(sha256sum "$target/lumino.wasm" | cut -d' ' -f1)
+          printf '{"engine":"2.6.3","build":"%s","source":"22d6a5132c2663b4809a392aed6ebb5e8d7a5c97","jsSha256":"%s","wasmSha256":"%s","features":["strict-console","ordinary-functions","string-conversions","virtual-files","static-website","compact-lvs","direct-from-use","local-register-lvm","runtime-contracts","runtime-diagnostics","exact-fsum","compact-bytes","systcm-buffers","typed-vm","optimized-packed-collections","code-extension"]}\n' "$build" "$js_hash" "$wasm_hash" > playground/Lumino/wasm/manifest-263.json
+          python3 playground/Lumino/build263/publish_263.py
+          node --check playground/Lumino/static/playground.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$target" playground/Lumino/wasm/manifest-263.json playground/Lumino/static/playground.js playground/index.html index.html tutorials/index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish tested Lumino 2.6.3 WebAssembly $build"
+          git push origin HEAD:main
