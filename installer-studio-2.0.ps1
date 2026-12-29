@@ -1,4 +1,4 @@
-# Lumino Studio 2.0 Classic / Lumino 2.6.2 Stable (Windows x64)
+﻿# Lumino Studio 2.0 Classic / Lumino 2.6.3 Stable (Windows x64)
 # Downloads the verified Windows x64 ZIP from the official website when no local ZIP is supplied.
 # Optional: -ZipPath PATH -Destination PATH -DesktopShortcut -Launch
 [CmdletBinding()]
@@ -10,7 +10,7 @@ param(
     [switch]$Launch
 )
 $ErrorActionPreference = 'Stop'
-if (-not $Destination) { $Destination = Join-Path $env:LOCALAPPDATA 'LuminoStudio\2.6.2' }
+if (-not $Destination) { $Destination = Join-Path $env:LOCALAPPDATA 'LuminoStudio\2.6.3' }
 if (-not [Environment]::Is64BitOperatingSystem -or $env:PROCESSOR_ARCHITECTURE -eq 'ARM64') {
     throw 'This package requires Windows x64.'
 }
@@ -18,8 +18,8 @@ $dest = [IO.Path]::GetFullPath($Destination)
 if (Test-Path -LiteralPath $dest) { throw "Destination already exists: $dest. Existing files are preserved; choose another -Destination." }
 $downloadDir = $null
 if (-not $ZipPath) {
-    $name = 'LLE-2.0-Lumino-2.6.2-Windows-x64-final.zip'
-    $downloadDir = Join-Path $env:TEMP ('LLE-262-' + [Guid]::NewGuid().ToString('N'))
+    $name = 'LLE-2.0-Lumino-2.6.3-Windows-x64-final.zip'
+    $downloadDir = Join-Path $env:TEMP ('LLE-263-' + [Guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $downloadDir | Out-Null
     $ZipPath = Join-Path $downloadDir $name
     Write-Host '[0/4] Downloading LLE from the official website...'
@@ -28,10 +28,10 @@ if (-not $ZipPath) {
     Invoke-WebRequest -UseBasicParsing -Uri ('https://luminolanguage.github.io/downloads/' + $name) -OutFile $ZipPath -TimeoutSec 120
 }
 $zip = (Resolve-Path -LiteralPath $ZipPath).ProviderPath
-$expected = '983E9C8097B5F2427D578EFBB2FDC86075FBC33236582E6FB2EFAB9DB3E7B01A'
+$expected = '72F36AC07B3FFF14B2715570CEEC490E4D595C2C4709FDD774898A1F209DD1FD'
 Write-Host '[1/4] Checking SHA-256...'
 if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) {
-    throw 'ZIP checksum mismatch. Use the final LLE 2.6.2 ZIP, not the earlier preview.'
+    throw 'ZIP checksum mismatch. Use the final LLE 2.6.3 ZIP, not the earlier preview.'
 }
 if (Test-Path -LiteralPath $dest) {
     throw "Destination already exists: $dest. Existing files are preserved; choose another -Destination."
@@ -43,13 +43,13 @@ $stage = Join-Path $parent ('.lle-install-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $stage | Out-Null
 Write-Host '[2/4] Extracting portable distribution...'
 Expand-Archive -LiteralPath $zip -DestinationPath $stage
-$bundle = Join-Path $stage 'LuminoStudio-2.0-LLE-Lumino-2.6.2-windows-x64'
+$bundle = Join-Path $stage 'LuminoStudio-2.0-LLE-Lumino-2.6.3-windows-x64'
 foreach ($name in @('LuminoStudio.exe', 'lumino.exe', 'lpm.exe', 'runtime-version.txt', 'fichier-lmno.ico', 'Register-LuminoFile.ps1')) {
     if (-not (Test-Path -LiteralPath (Join-Path $bundle $name) -PathType Leaf)) {
         throw "Missing $name in archive. Staging folder: $stage"
     }
 }
-if ((Get-Content -LiteralPath (Join-Path $bundle 'runtime-version.txt') -Raw).Trim() -ne '2.6.2') {
+if ((Get-Content -LiteralPath (Join-Path $bundle 'runtime-version.txt') -Raw).Trim() -ne '2.6.3') {
     throw 'Wrong runtime version.'
 }
 # Verify both resolved locations before promoting the unpacked bundle.
@@ -72,7 +72,7 @@ if ($downloadDir) {
 }
 if (-not $NoStartMenuShortcut) {
     $programs = [Environment]::GetFolderPath('Programs')
-    $link = Join-Path $programs 'Lumino Studio 2.6.2.lnk'
+    $link = Join-Path $programs 'Lumino Studio 2.6.3.lnk'
     if (-not (Test-Path -LiteralPath $link)) {
         $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
         $shortcut.TargetPath = $exe
@@ -83,7 +83,7 @@ if (-not $NoStartMenuShortcut) {
 }
 if ($DesktopShortcut) {
     $desktop = [Environment]::GetFolderPath('DesktopDirectory')
-    $link = Join-Path $desktop 'Lumino Studio 2.6.2.lnk'
+    $link = Join-Path $desktop 'Lumino Studio 2.6.3.lnk'
     if (Test-Path -LiteralPath $link) {
         Write-Warning "Shortcut already exists, not overwritten: $link"
     } else {
