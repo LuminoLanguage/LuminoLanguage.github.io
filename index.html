@@ -629,7 +629,7 @@
         <section class="hero">
 
             <span class="version">
-                STABLE · 2.6.2
+                STABLE · 2.6.3
             </span>
 
             <h1 class="title">Lumino<span class="title-detail">Programming Language</span></h1>
@@ -659,7 +659,7 @@
             </div>
 
             <p style="font-size:14px;color:var(--secondary);margin-top:24px">
-                <a href="#changelog" style="text-decoration:underline;font-weight:bold">What’s new in 2.6.2 Stable &rarr;</a> · <a href="./playground/" style="text-decoration:underline">Browser engine: 2.6.2</a>
+                <a href="#changelog" style="text-decoration:underline;font-weight:bold">What’s new in 2.6.3 Stable &rarr;</a> · <a href="./playground/" style="text-decoration:underline">Browser engine: 2.6.2</a>
             </p>
         </section>
 
@@ -854,22 +854,22 @@ main()</code></pre>
         <section class="content preview" id="changelog" aria-labelledby="stable-title">
             <div class="preview-panel">
                 <div class="preview-meta">
-                    <span class="preview-tag">STABLE RELEASE · 2.6.2</span>
-                    <time datetime="2026-12-26">26 December 2026</time>
+                    <span class="preview-tag">STABLE RELEASE · 2.6.3</span>
+                    <time datetime="2026-12-29">29 December 2026</time>
                 </div>
-                <h2 class="section-title" id="stable-title">Native system programming, compact bytes.</h2>
-                <p class="preview-intro">Lumino 2.6.2 is the current stable desktop release, with the integrated systcm module and optimized byte storage.</p>
+                <h2 class="section-title" id="stable-title">Faster compact collections, native modules.</h2>
+                <p class="preview-intro">Lumino 2.6.3 is the current stable desktop release, with LMC bytecode support and targeted improvements to compact collections.</p>
                 <ul>
-                    <li>64 systcm public names, including process execution, bounded native memory, randomness, atomic writes and file locks.</li>
-                    <li>Compact byte buffers reduce memory and copying overhead, including transfers between isolated workers.</li>
-                    <li>Windows and Linux runtime tests, LPM routing and VS Code validation passed on the release engine. The Windows installer also passed package-preservation and checksum-rejection tests.</li>
+                    <li>Internal modules are distributed as LMC bytecode wrappers; the native systcm module continues to provide processes, bounded native memory, randomness, atomic writes and file locks.</li>
+                    <li>Optimized find, count, reverse, clear and endpoint removal for packed integer collections, plus lower overhead for LMC loading and large argument lists.</li>
+                    <li>Windows and Linux runtime tests, LMC verification, LPM routing and VS Code validation passed on the release engine. The Windows installer also passed package-preservation and checksum-rejection tests.</li>
                 </ul>
                 <div class="preview-links">
-                    <a class="button button-primary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/releases/tag/v2.6.2">Release notes and downloads</a>
-                    <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/blob/v2.6.2/docs/packages/SYSTCM.md">systcm reference</a>
-                    <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/actions/runs/52014721352">Publication validation</a>
+                    <a class="button button-primary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/releases/tag/v2.6.3">Release notes and downloads</a>
+                    <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/blob/v2.6.3/docs/packages/SYSTCM.md">systcm reference</a>
+                    <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/actions/runs/52563743194">Publication validation</a>
                 </div>
-                <p class="footnote">Lumino 2.6.2 is also available as the default browser runtime; native host processes and threads still require the desktop build.</p>
+                <p class="footnote">The default browser runtime remains Lumino 2.6.2; native host processes and threads still require the desktop build.</p>
             </div>
         </section>
 
@@ -880,7 +880,7 @@ main()</code></pre>
                     <time datetime="2026-12-26">26 December 2026</time>
                 </div>
                 <h2 class="section-title" id="preview-title">Faster, with a broader foundation.</h2>
-                <p class="preview-intro">The frozen 2.6.1 test candidate focuses on accelerating both Generic and Optimized LVM execution while protecting correctness. These results are retained as development history. The desktop and default browser release is now 2.6.2.</p>
+                <p class="preview-intro">The frozen 2.6.1 test candidate focuses on accelerating both Generic and Optimized LVM execution while protecting correctness. These results are retained as development history. The stable desktop release is now 2.6.3; the default browser runtime is 2.6.2.</p>
                 <div class="preview-metrics" aria-label="Local Linux benchmark results">
                     <div class="metric"><strong>689.28 ms</strong><span>Generic VM · six-exercise duel</span></div>
                     <div class="metric"><strong>113.73 ms</strong><span>Optimized VM · same workload</span></div>
@@ -915,21 +915,21 @@ main()</code></pre>
 
             <h2>Start building.</h2>
 
-            <p>Install Lumino 2.6.2 Stable and LPM 0.3.0 on Windows x64.<br>
+            <p>Install Lumino 2.6.3 Stable and LPM 0.3.0 on Windows x64.<br>
                 No compiler, administrator rights or VS Code extension are required. Existing external packages are preserved when updating the default installation.</p>
 
             <div class="buttons">
                 <a class="button button-primary" href="./installer.ps1" download="install-lumino.ps1">Install / update runtime (.ps1)</a>
-                <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/releases/download/v2.6.2/lumino-runtime-windows-x64.zip">Windows x64 ZIP</a>
-                <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/releases/download/v2.6.2/lumino-runtime-linux-x64.zip">Linux x64 ZIP</a>
-                <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/releases/download/v2.6.2/lumino-2.6.2.vsix">VS Code extension 2.6.2 (.vsix)</a>
+                <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/releases/download/v2.6.3/lumino-runtime-windows-x64.zip">Windows x64 ZIP</a>
+                <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/releases/download/v2.6.3/lumino-runtime-linux-x64.zip">Linux x64 ZIP</a>
+                <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/releases/download/v2.6.3/lumino-2.6.3.vsix">VS Code extension 2.6.3 (.vsix)</a>
             </div>
             <div class="install-command">
                 <div><strong>PowerShell</strong><button class="copy-button" type="button" onclick="copyCode(this, 'install-code')">Copy</button></div>
                 <pre><code id="install-code">curl.exe --fail --location "https://luminolanguage.github.io/installer.ps1" --output "$env:TEMP\install-runtime.ps1"; if ($LASTEXITCODE -eq 0) { powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\install-runtime.ps1" }</code></pre>
             </div>
-            <p class="footnote">SHA-256 manifests are available on the <a href="https://github.com/JJCookieLabs-Group/LuminoLanguage/releases/tag/v2.6.2" style="text-decoration:underline">official release</a>. The Linux binary requires glibc 2.43; older distributions can build from source. Windows binaries are not Authenticode-signed.</p>
-            <p>Reopen your terminal, then run <code>lumino --version</code> (2.6.2) and <code>lpm --version</code> (0.3.0). For VS Code, choose Extensions → Install from VSIX; the extension uses your installed runtime.</p>
+            <p class="footnote">SHA-256 manifests are available on the <a href="https://github.com/JJCookieLabs-Group/LuminoLanguage/releases/tag/v2.6.3" style="text-decoration:underline">official release</a>. The Linux binary requires glibc 2.43; older distributions can build from source. Windows binaries are not Authenticode-signed.</p>
+            <p>Reopen your terminal, then run <code>lumino --version</code> (2.6.3) and <code>lpm --version</code> (0.3.0). For VS Code, choose Extensions → Install from VSIX; the extension uses your installed runtime.</p>
             <div class="buttons">
                 <a class="button button-secondary" href="./playground/">Open Playground</a>
                 <a class="button button-secondary" href="https://github.com/JJCookieLabs-Group/LuminoLanguage/blob/vsix/SYNTAX_260.md">2.6 syntax guide</a>
