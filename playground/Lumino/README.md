@@ -16,7 +16,7 @@ Manual checks: both engine modes, functions, big integers, OS, virtual files, st
 
 2.4.53 supports the new declaration syntax, typed list/tuple/set, explicit return/break/continue, .default(), single-argument shorthand and smanip.encode(). All five native regression files are tested in the real WASM build before promotion.
 
-2.4.56 remains an archived validated browser engine. The original 2.4.53 browser build is preserved in the selector. The additional smoke tests exercise compact collections, fixed tuples, LCE, specialized calls and LVM integer/overflow semantics. Browser restrictions remain unchanged.
+2.4.56 remains an archived validated browser engine. The original 2.4.53 browser build is preserved in the selector. The additional smoke tests exercise compact collections, fixed tuples, LCE, specialized calls and LumVM integer/overflow semantics. Browser restrictions remain unchanged.
 
 2.5.0 is the default after a verified C++23 browser build. Regression tests cover HPE call parity, dense dictionaries, codecs, QMA and grouped module imports. Browser restrictions remain unchanged.
 

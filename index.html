@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Lumino is a typed programming language by JJCookieLabs with a native C++23 runtime, optimized LVM, LPM, VS Code tooling and a browser playground.">
+    <meta name="description" content="Lumino is a typed programming language by JJCookieLabs with a native C++23 runtime, optimized LumVM, LPM, VS Code tooling and a browser playground.">
 
     <meta name="theme-color" content="#f6ffd8">
 
@@ -15,12 +15,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lumino Programming Language">
 <meta property="og:title" content="Lumino Programming Language | Official Website">
-<meta property="og:description" content="Lumino is a typed programming language by JJCookieLabs with a native C++23 runtime, optimized LVM, LPM, VS Code tooling and a browser playground.">
+<meta property="og:description" content="Lumino is a typed programming language by JJCookieLabs with a native C++23 runtime, optimized LumVM, LPM, VS Code tooling and a browser playground.">
 <meta property="og:url" content="https://luminolanguage.github.io/">
 <meta property="og:image" content="https://luminolanguage.github.io/playground/Lumino/static/logo.png">
 <meta name="twitter:card" content="summary">
     <link rel="icon" href="/playground/Lumino/static/logo.png">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Lumino Programming Language","alternateName":"Lumino Language","url":"https://luminolanguage.github.io/","description":"Lumino is a typed programming language by JJCookieLabs with a native C++23 runtime, optimized LVM, LPM, VS Code tooling and a browser playground.","inLanguage":"en","publisher":{"@type":"Organization","name":"JJCookieLabs"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Lumino Programming Language","alternateName":"Lumino Language","url":"https://luminolanguage.github.io/","description":"Lumino is a typed programming language by JJCookieLabs with a native C++23 runtime, optimized LumVM, LPM, VS Code tooling and a browser playground.","inLanguage":"en","publisher":{"@type":"Organization","name":"JJCookieLabs"}}</script>
 
     <style>
         @font-face {
@@ -722,11 +722,11 @@ main()</code></pre>
 
                 <article class="feature">
                     <div class="feature-number">02</div>
-                    <h3>LVM</h3>
+                    <h3>LumVM</h3>
                     <p>
                         The Lumino Virtual Machine executes
                         bytecode using a guarded local-register backend,
-                        native loops and generic fallback.
+                        native loops and generic fallback (OptVM, GenVM, TypVM).
                     </p>
                 </article>
 
@@ -825,7 +825,7 @@ main()</code></pre>
                 <div class="arrow">&darr;</div>
 
                 <div class="architecture-block">
-                    <strong>LVM + LVS</strong>
+                    <strong>LumVM + LVS</strong>
                     <span>Local registers, compact values and generic fallback</span>
                 </div>
 
@@ -880,22 +880,22 @@ main()</code></pre>
                     <time datetime="2026-12-26">26 December 2026</time>
                 </div>
                 <h2 class="section-title" id="preview-title">Faster, with a broader foundation.</h2>
-                <p class="preview-intro">The frozen 2.6.1 test candidate focuses on accelerating both Generic and Optimized LVM execution while protecting correctness. These results are retained as development history. The stable desktop release is now 2.6.4; the default browser runtime is 2.6.4.</p>
+                <p class="preview-intro">The frozen 2.6.1 test candidate focuses on accelerating both Generic and OptVM execution while protecting correctness. These results are retained as development history. The stable desktop release is now 2.6.4; the default browser runtime is 2.6.4.</p>
                 <div class="preview-metrics" aria-label="Local Linux benchmark results">
-                    <div class="metric"><strong>689.28 ms</strong><span>Generic VM · six-exercise duel</span></div>
-                    <div class="metric"><strong>113.73 ms</strong><span>Optimized VM · same workload</span></div>
+                    <div class="metric"><strong>689.28 ms</strong><span>GenVM · six-exercise duel</span></div>
+                    <div class="metric"><strong>113.73 ms</strong><span>OptVM · same workload</span></div>
                     <div class="metric"><strong>281 / 281</strong><span>Complex and stress executions passed locally</span></div>
                 </div>
                 <h3>Development changelog</h3>
                 <ul>
-                    <li>Faster Generic VM scalar operations, calls and collection loops.</li>
+                    <li>Faster GenVM scalar operations, calls and collection loops.</li>
                     <li>Guarded method and loop optimizations with compatible fallback behavior.</li>
                     <li>Native Unicode scanning, local rank selection and expanded differential tests.</li>
                     <li>The Windows/Linux VM comparison passed 190 CTest cases and 281 complex/stress executions on each OS. LPM version routing passed. The separate native Windows workflow failed two legacy register-backend assertions (register_linear and any_recurrence counters); the separate WebAssembly preview passed all 45 mode-specific regression checks and Chrome execution, console-input and syntax checks.</li>
                 </ul>
                 <div class="ci-results" aria-label="GitHub Actions benchmark results">
-                    <div class="ci-card"><strong>Windows x64 · CI</strong>Generic VM: 939.52 ms<br>Optimized VM: 91.21 ms</div>
-                    <div class="ci-card"><strong>Linux x64 · CI</strong>Generic VM: 406.67 ms<br>Optimized VM: 64.44 ms</div>
+                    <div class="ci-card"><strong>Windows x64 · CI</strong>GenVM: 939.52 ms<br>OptVM: 91.21 ms</div>
+                    <div class="ci-card"><strong>Linux x64 · CI</strong>GenVM: 406.67 ms<br>OptVM: 64.44 ms</div>
                 </div>
                 <p class="footnote">CI medians are from the same duel on separate GitHub-hosted runners and are not directly comparable to local timings. The metric cards above are local Linux medians of five paired trials on the same six programs. Some individual workloads still regress; these results are not a guarantee of speed on every program. The frozen engine revision is <code>394b6dc</code>.</p>
                 <div class="preview-links">
